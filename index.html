@@ -155,6 +155,16 @@ function catchUp(){const c=started()?curWeek():-1,miss=[];
   <ul class="catch">${miss.slice(0,8).map(([w,d])=>`<li><span>${esc(d.r)}</span><a href="#week-${w+1}">Week ${w+1}</a></li>`).join("")}</ul>
   ${miss.length>8?`<p class="meta">…and ${miss.length-8} more.</p>`:""}</div>`}
 
+const STANDALONE=(()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}})();
+let deferredPrompt=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;document.querySelectorAll(".inst-btn").forEach(b=>b.hidden=false)});
+function installCard(){if(STANDALONE)return"";
+ return `<div class="card"><h3>Get the Bible Lit app on your phone</h3>
+ <p class="meta">It shows the Bible Lit icon and opens full screen, like a regular app.</p>
+ <ol class="fw"><li><b>iPhone:</b> open this page in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
+ <li><b>Android:</b> in <b>Chrome</b>, tap the <b>⋮</b> menu, then <b>Install app</b>.</li></ol>
+ <button class="btn g inst-btn" ${deferredPrompt?"":"hidden"}>Install Bible Lit</button>
+ <p class="meta">Already using it in your browser? Copy a code in <a href="#backup">Back up &amp; move</a> first, then restore it in the app so your progress comes with you.</p></div>`}
+function bindInstall(){document.querySelectorAll(".inst-btn").forEach(b=>b.onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;b.hidden=true})}
 function home(){const r=readSet().size,c=curWeek(),st=started();
   const after=today()>WEEKS[51].open;
   app.innerHTML=`<div class="hero"><img src="img/banner.jpg" alt="Bible Lit with Dr. David Eadie, a Victory University series"></div>
@@ -166,12 +176,13 @@ function home(){const r=readSet().size,c=curWeek(),st=started();
   <div class="row">${st?`<a class="btn" href="#week-${c+1}">Go to Week ${c+1}</a>`:`<a class="btn" href="#orientation">Start here</a>`}<a class="btn o" href="${esc(GUIDE)}" target="_blank" rel="noopener">Participant Guide (PDF)</a>${after?`<a class="btn g" href="#review">Year in review</a>`:''}${PREVIEW?'<button class="btn o" id="xp">Exit leader preview</button>':''}</div>
   ${(r>0&&(!S.bk||Date.now()-S.bk>14*DAY))?`<div class="card"><h3>Protect your progress</h3><p class="meta">${S.bk?"It's been a while since your last backup.":"You haven't saved a backup yet."} Copy your backup code so nothing gets lost.</p><a class="btn o" href="#backup">Back up now</a></div>`:''}
   ${catchUp()}
+  ${installCard()}
   <h2>The 52 weeks</h2>
   <ul class="weeks"><li><a href="#orientation"><span class="kick">START HERE · OPEN NOW</span><span class="t">Welcome to Bible Lit</span><span class="rd">Your weekly rhythm and how to read with understanding</span></a></li>
   ${WEEKS.map((W,w)=>{const o=isOpen(w),k=weekDone(w),n=rdays(w).length;return `<li><a href="#week-${w+1}" class="${o?'':'lk'} ${st&&w===c?'cur':''}">
    <span class="kick">WEEK ${w+1} · ${o?(k===n?'COMPLETE':'OPEN'):'OPENS '+fmt(W.open,{month:"short",day:"numeric"}).toUpperCase()}</span>
    <span class="t">${esc(W.title)}</span><span class="rd">${esc(W.read)}</span><div class="bar"><b style="width:${k/n*100}%"></b></div></a></li>`}).join("")}</ul>`;
-  const x=document.getElementById("xp");if(x)x.onclick=()=>{PREVIEW=false;try{localStorage.removeItem("biblelit27-preview")}catch(e){}home()}}
+  bindInstall();const x=document.getElementById("xp");if(x)x.onclick=()=>{PREVIEW=false;try{localStorage.removeItem("biblelit27-preview")}catch(e){}home()}}
 
 function field(id,label,val,ph){return `<div class="q"><label for="${id}">${esc(label)}</label><textarea id="${id}" placeholder="${esc(ph||"")}">${esc(val||"")}</textarea></div>`}
 function bindSave(sel,store,msg){app.querySelectorAll(sel).forEach(t=>{let tm;t.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{store(t);msg.textContent=save()?"Saved on this phone":"Couldn't save in this browser"},500)}})}
@@ -181,6 +192,7 @@ function orientation(){app.innerHTML=`<p class="kick">START HERE · OPEN NOW</p>
  <p>In 2027, we will travel from Genesis to Revelation, paying attention to genre, historical setting, literary structure, theology, and the unfolding story of redemption.</p>
  <p>The weekly episode gives you a map for the reading ahead. Your own reading supplies the detail. Bring your questions, notice what surprises you, and keep returning to the text.</p>
  <div class="card"><h3>A word from Dr. Eadie</h3>${WELCOME.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+ ${installCard()}
  <div class="card"><h3>Your Participant Guide</h3><p>Download or print the full guide: your reading schedule, weekly journal pages, and reading skills.</p><a class="btn g" href="${esc(GUIDE)}" target="_blank" rel="noopener">Open the Participant Guide (PDF)</a></div>
  <div class="card"><h3>About me</h3>${field("me-name","Participant name",S.me.name)}${field("me-why","My reason for taking this journey",S.me.why)}<div class="saved" id="ms"></div></div>
  <h2>Your weekly rhythm</h2><ol class="fw">
@@ -203,7 +215,7 @@ function orientation(){app.innerHTML=`<p class="kick">START HERE · OPEN NOW</p>
  <div class="card"><h3>About this plan</h3><p>This plan covers the 66-book Protestant Bible. Readings follow a broad book-order journey, with Psalms 1–15 paired with Week 13; it is not a chronological reconstruction. Chapter numbers follow common English Bible editions. Daily portions are balanced by chapter count, not reading time. Long chapters, especially Psalm 119, may need extra time. Adjust the daily portions within a week while keeping the complete weekly assignment.</p>
  <p class="meta">Your check-offs and journal save on this phone, in this browser. Use <a href="#backup">Back up &amp; move</a> to save a backup code now and then, and to bring your progress to a new phone or browser.</p></div>
  <a class="btn" href="#home">See the 52 weeks</a>`;
- bindSave("textarea",t=>{S.me[t.id==="me-name"?"name":"why"]=t.value},document.getElementById("ms"))}
+ bindInstall();bindSave("textarea",t=>{S.me[t.id==="me-name"?"name":"why"]=t.value},document.getElementById("ms"))}
 
 const ALLOW=new Set(["P","STRONG","EM","H3","UL","OL","LI","TABLE","THEAD","TBODY","TR","TH","TD","BLOCKQUOTE","BR"]);
 function safe(html){const src=new DOMParser().parseFromString("<div>"+html+"</div>","text/html").body.firstChild,out=document.createDocumentFragment();

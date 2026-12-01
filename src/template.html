@@ -252,6 +252,7 @@ function home(){const r=readSet().size,c=curWeek(),st=started();
   <div class="meta">${st?`This week: <b>Week ${c+1}, ${esc(WEEKS[c].title)}</b><br>${esc(WEEKS[c].read)}`:`Week 1 begins ${fmt(START)}`}</div></div>
   <div class="row">${st?`<a class="btn" href="#week-${c+1}">Go to Week ${c+1}</a>`:`<a class="btn" href="#orientation">Start here</a>`}<a class="btn o" href="${esc(GUIDE)}" target="_blank" rel="noopener">Participant Guide (PDF)</a>${after?`<a class="btn g" href="#review">Year in review</a>`:''}${PREVIEW?'<button class="btn o" id="xp">Exit leader preview</button>':''}</div>
   ${(r>0&&(!S.bk||Date.now()-S.bk>14*DAY))?`<div class="card"><h3>Protect your progress</h3><p class="meta">${S.bk?"It's been a while since your last backup.":"You haven't saved a backup yet."} Copy your backup code so nothing gets lost.</p><a class="btn o" href="#backup">Back up now</a></div>`:''}
+  ${st&&examButtons(c+1)?`<div class="card" style="border:2px solid var(--goldb)"><p class="kick">DUE THIS WEEK</p><h3>${c+1===PAPER_WEEK?"Quarter 4 Exam, Final Exam and Final Reflection Paper":"Quarter "+((c+1)/13)+" Exam"}</h3><div class="row">${examButtons(c+1)}</div></div>`:""}
   ${catchUp()}
   ${installCard()}
   ${examsList()}
@@ -259,7 +260,7 @@ function home(){const r=readSet().size,c=curWeek(),st=started();
   <ul class="weeks"><li><a href="#orientation"><span class="kick">START HERE · OPEN NOW</span><span class="t">Welcome to Bible Lit</span><span class="rd">Your weekly rhythm and how to read with understanding</span></a></li>
   ${WEEKS.map((W,w)=>{const o=isOpen(w),k=weekDone(w),n=rdays(w).length;return `<li><a href="#week-${w+1}" class="${o?'':'lk'} ${st&&w===c?'cur':''}">
    <span class="kick">WEEK ${w+1} · ${o?(k===n?'COMPLETE':'OPEN'):'OPENS '+fmt(W.open,{month:"short",day:"numeric"}).toUpperCase()}</span>
-   <span class="t">${esc(W.title)}</span><span class="rd">${esc(W.read)}</span><div class="bar"><b style="width:${k/n*100}%"></b></div></a></li>`}).join("")}</ul>`;
+   <span class="t">${esc(W.title)}</span><span class="rd">${esc(W.read)}${[13,26,39].includes(w+1)?" · <b style=\"color:var(--gold)\">Quarter "+((w+1)/13)+" Exam</b>":w+1===52?" · <b style=\"color:var(--gold)\">Exams and final paper</b>":""}</span><div class="bar"><b style="width:${k/n*100}%"></b></div></a></li>`}).join("")}</ul>`;
   bindInstall();const x=document.getElementById("xp");if(x)x.onclick=()=>{PREVIEW=false;try{localStorage.removeItem("biblelit27-preview")}catch(e){}home()}}
 
 function field(id,label,val,ph){return `<div class="q"><label for="${id}">${esc(label)}</label><textarea id="${id}" placeholder="${esc(ph||"")}">${esc(val||"")}</textarea></div>`}
@@ -314,6 +315,7 @@ function week(n){const w=n-1,W=WEEKS[w];if(!W)return home();
  app.innerHTML=`<p class="kick">WEEK ${n} · ${fmt(W.open,{month:"short",day:"numeric"}).toUpperCase()}–${(end.getMonth()===W.open.getMonth()?String(end.getDate()):fmt(end,{month:"short",day:"numeric"}).toUpperCase())}, 2027</p>
  <h1>${esc(W.title)}</h1><p class="tag" id="sub" style="margin-bottom:10px"></p>
  <p><b>Read</b> ${esc(W.read)}</p><p class="tag" style="font-size:18px"><b style="font-style:normal">Watch for</b> ${esc(W.watch)}</p>
+ ${examButtons(n)?`<div class="card" style="border:2px solid var(--goldb)"><p class="kick">DUE THIS WEEK</p><h3>${n===PAPER_WEEK?"Quarter 4 Exam, Final Exam and Final Reflection Paper":"Quarter "+(n/13)+" Exam"}</h3><p class="meta">${n===PAPER_WEEK?"Finish the year strong. Submit your paper by Friday, December 31.":"Test what you've learned this quarter. You'll get your score and explanations right away."}</p><div class="row">${examButtons(n)}</div></div>`:""}
  <div class="card"><h3>Watch or listen</h3>${ep&&/^https:\/\//.test(ep)?`<p>Start with this week's Bible Lit episode. Use it to orient your reading, not replace it.</p><a class="btn g" href="${esc(ep)}" target="_blank" rel="noopener">Watch the Week ${n} episode</a>`:`<p class="meta">This week's episode link will appear here when it's posted.</p>`}</div>
  <h2>Daily reading</h2><div class="card"><ul class="days">${W.days.map((d,i)=>{const k=w+"-"+i;
    return `<li class="${S.done[k]?'done':''} ${d.reflect?'rf':''}"><label><input type="checkbox" data-k="${k}" ${S.done[k]?'checked':''}><span class="d">${esc(d.lab)}</span><span class="r">${esc(d.r)}</span></label></li>`}).join("")}</ul>
@@ -322,7 +324,6 @@ function week(n){const w=n-1,W=WEEKS[w];if(!W)return home();
  <label><input type="checkbox" data-c="ref" ${C.ref?'checked':''}> Reflection complete</label></div></div>
  <h2>Study notes</h2><div class="card notes" id="notes"><p class="meta">Loading this week's study notes…</p></div>
  <div class="card"><h3>Gather</h3><p><b>Victory U Tuesday Bible Study</b> meets on Zoom.</p><div class="row" style="margin-top:0"><a class="btn" href="${esc(ZOOM)}" target="_blank" rel="noopener">Join the Zoom meeting</a><a class="btn o" href="${esc(GROUP)}" target="_blank" rel="noopener">Discussion group</a></div></div>
- ${examButtons(n)?`<div class="card"><h3>Exam</h3><p class="meta">Test what you've learned this quarter. You'll get your score and explanations right away.</p><div class="row">${examButtons(n)}</div></div>`:""}
  <h2>Reflection</h2><div class="card">${PROMPTS.map(([k,l])=>field("r-"+k,l,R[k])).join("")}<div class="saved" id="rs"></div></div>
  <div class="row">${n>1?`<a class="btn o" href="#week-${n-1}">← Week ${n-1}</a>`:''}${n<52?`<a class="btn" href="#week-${n+1}">Week ${n+1} →</a>`:`<a class="btn" href="#review">Year in review →</a>`}</div>`;
  app.querySelectorAll("input[data-k]").forEach(c=>c.onchange=()=>{if(c.checked)S.done[c.dataset.k]=1;else delete S.done[c.dataset.k];save();

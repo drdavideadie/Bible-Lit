@@ -181,9 +181,9 @@ async function loadExams(){if(EXAMS)return EXAMS;const r=await fetch("exams.json
 const EXAM_META=[["q1","Quarter 1 Exam",13],["q2","Quarter 2 Exam",26],["q3","Quarter 3 Exam",39],["q4","Quarter 4 Exam",52],["final","Final Exam",52]];
 const exOpen=id=>{const m=EXAM_META.find(x=>x[0]===id);return m&&isOpen(m[2]-1)};
 const exState=id=>{S.ex=S.ex||{};return S.ex[id]=S.ex[id]||{attempts:0}};
-function examsList(){return `<div class="card"><h3>Exams</h3><p class="meta">Each exam opens with its week. Your best score is saved here, and your score is sent to Victory U.</p><ul class="exams">${EXAM_META.map(([id,name,wk])=>{const s=(S.ex||{})[id],o=exOpen(id);
- return `<li><a href="#exam-${id}"><b>${name}</b><span>${s&&s.best!=null?"Best "+s.best+"%":o?"Open":"Opens "+fmt(WEEKS[wk-1].open,{month:"short",day:"numeric"})}</span></a></li>`}).join("")}</ul></div>`}
-function examButtons(n){return EXAM_META.filter(m=>m[2]===n).map(([id,name])=>`<a class="btn g" href="#exam-${id}">Take the ${name}</a>`).join(" ")}
+function examsList(){return `<div class="card"><h3>Exams and final paper</h3><p class="meta">Each one opens with its week. Your best exam score is saved here and sent to Victory U.</p><ul class="exams">${EXAM_META.map(([id,name,wk])=>{const s=(S.ex||{})[id],o=exOpen(id);
+ return `<li><a href="#exam-${id}"><b>${name}</b><span>${s&&s.best!=null?"Best "+s.best+"%":o?"Open":"Opens "+fmt(WEEKS[wk-1].open,{month:"short",day:"numeric"})}</span></a></li>`}).join("")}${paperItem()}</ul></div>`}
+function examButtons(n){return EXAM_META.filter(m=>m[2]===n).map(([id,name])=>`<a class="btn g" href="#exam-${id}">Take the ${name}</a>`).join(" ")+(n===PAPER_WEEK?` <a class="btn o" href="#paper">Write the Final Reflection Paper</a>`:"")}
 async function exam(id){const m=EXAM_META.find(x=>x[0]===id);if(!m)return home();
  if(!exOpen(id)){app.innerHTML=`<div class="lock card"><p class="kick">EXAM</p><h1>${esc(m[1])}</h1><p>This exam opens ${fmt(WEEKS[m[2]-1].open)}.</p><a class="btn" href="#home">Back to all weeks</a></div>`;return}
  app.innerHTML=`<p class="meta">Loading exam…</p>`;let E;try{E=(await loadExams()).find(x=>x.id===id)}catch(e){}
@@ -214,6 +214,34 @@ async function sendScore(p){const m=document.getElementById("sendmsg");if(!REPOR
  if(m)m.textContent="Sending your score to Victory U…";
  try{await fetch(REPORT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});if(m)m.textContent="Your score was sent to Victory U."}
  catch(e){if(m){m.textContent="Your score couldn't be sent. Check your connection, then ";const b=document.createElement("button");b.className="btn o";b.textContent="Send again";b.onclick=()=>sendScore(p);m.appendChild(b)}}}
+const PAPER_WEEK=52,PAPER_MIN=750,PAPER_MAX=1500;
+const paperOpen=()=>isOpen(PAPER_WEEK-1);
+function paperItem(){const p=S.paper||{};return `<li><a href="#paper"><b>Final Reflection Paper</b><span>${p.sent?"Submitted":paperOpen()?(p.text?"In progress":"Open"):"Opens "+fmt(WEEKS[PAPER_WEEK-1].open,{month:"short",day:"numeric"})}</span></a></li>`}
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+function paper(){if(!paperOpen()){app.innerHTML=`<div class="lock card"><p class="kick">FINAL REFLECTION PAPER</p><h1>Final Reflection Paper</h1><p>This assignment opens with Week 52, on ${fmt(WEEKS[PAPER_WEEK-1].open)}.</p><a class="btn" href="#home">Back to all weeks</a></div>`;return}
+ S.paper=S.paper||{};const P=S.paper;
+ app.innerHTML=`<p class="kick">FINAL REFLECTION PAPER · ${PAPER_MIN}–${PAPER_MAX} WORDS</p><h1>Read It. Understand It. Live It.</h1>
+ <p>You have read the whole Bible, Genesis to Revelation. This paper brings the year together. Show how you have learned to read Scripture well, and how it has shaped your life.</p>
+ <div class="card"><h3>Part 1 · Read it and understand it</h3><p>Choose one passage from this year's reading that you want to understand more deeply (about 5 to 25 verses). Work through it using the six reading skills:</p>
+ <ol class="fw"><li><b>The Lit Check:</b> What kind of writing is it?</li><li><b>The Context:</b> Who is speaking, to whom, and in what situation?</li><li><b>The Literary Features:</b> What do you notice in its structure, repetition, imagery or flow? Cite verses.</li><li><b>The Theology:</b> What does it reveal about God, humanity, sin, grace, covenant or kingdom?</li><li><b>The Christ Connection:</b> How does it fit the story that culminates in Jesus? Name only connections the text supports.</li><li><b>The Personal Application:</b> In light of what it meant first, what should you believe, reconsider or do?</li></ol></div>
+ <div class="card"><h3>Part 2 · Live it</h3><ol class="fw"><li>Which book of the Bible do you understand better now, and why?</li><li>Which truth about God reshaped your thinking this year?</li><li>How has this journey changed the way you read Scripture and the way you live? Give one concrete example.</li><li>What is your next step in reading and studying the Bible?</li></ol></div>
+ <details class="card"><summary><b>How your paper will be read</b></summary><ul class="fw" style="margin-top:10px"><li><b>Faithful reading:</b> the passage is read in context, and claims are supported with verse references.</li><li><b>All six skills:</b> each one is clearly addressed in Part 1.</li><li><b>Christ-centered and responsible:</b> connections the text and the New Testament support, without forcing details.</li><li><b>Honest reflection:</b> specific, personal and concrete, not general.</li><li><b>Clear writing:</b> organized, ${PAPER_MIN}–${PAPER_MAX} words, scripture quoted from the ESV.</li></ul></details>
+ <div class="card"><div class="q"><label for="pname">Your full name</label><input class="name" id="pname" autocomplete="name" value="${esc(P.name||S.me.name||"")}"></div>
+ <div class="q"><label for="ppass">Passage you chose for Part 1</label><input class="name" id="ppass" placeholder="For example, Genesis 22:1–19" value="${esc(P.passage||"")}"></div>
+ <div class="q"><label for="ptext">Your paper</label><textarea id="ptext" style="min-height:420px" placeholder="Write Part 1 and Part 2 here. Your work saves on this device as you type.">${esc(P.text||"")}</textarea></div>
+ <p class="meta" id="pwc"></p><div class="row"><button class="btn g" id="psend">Submit my paper</button></div><p class="saved" id="pmsg">${P.sent?"Submitted "+fmt(new Date(P.sent),{weekday:"long",month:"long",day:"numeric"})+". You can revise and submit again.":""}</p></div>`;
+ const tx=document.getElementById("ptext"),wc=document.getElementById("pwc"),nm=document.getElementById("pname"),ps=document.getElementById("ppass");
+ const upd=()=>{const n=words(tx.value);wc.textContent=`${n} words`+(n<PAPER_MIN?` · aim for at least ${PAPER_MIN}`:n>PAPER_MAX?` · try to stay under ${PAPER_MAX}`:" · right on target")};upd();
+ let tm;[tx,nm,ps].forEach(el=>el.oninput=()=>{upd();clearTimeout(tm);tm=setTimeout(()=>{P.text=tx.value;P.name=nm.value;P.passage=ps.value;save()},500)});
+ document.getElementById("psend").onclick=async()=>{const m=document.getElementById("pmsg"),n=words(tx.value);P.text=tx.value;P.name=nm.value.trim();P.passage=ps.value.trim();save();
+  if(!P.name){m.textContent="Please add your name.";nm.focus();return}
+  if(!P.passage){m.textContent="Please name the passage you chose for Part 1.";ps.focus();return}
+  if(n<300){m.textContent=`Your paper has ${n} words. Keep writing; aim for at least ${PAPER_MIN}.`;return}
+  if(!REPORT_URL){m.textContent="Your paper is saved on this device.";return}
+  m.textContent="Submitting your paper…";
+  try{await fetch(REPORT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"paper",name:P.name,passage:P.passage,words:n,text:P.text.slice(0,45000),revision:(P.revisions||0)+1})});
+   P.revisions=(P.revisions||0)+1;P.sent=Date.now();save();m.textContent="Your paper was submitted to Victory U. You can revise and submit again anytime before December 31."}
+  catch(e){m.textContent="Your paper couldn't be submitted. It's still saved here. Check your connection and try again."}}}
 function home(){const r=readSet().size,c=curWeek(),st=started();
   const after=today()>WEEKS[51].open;
   app.innerHTML=`<div class="hero"><img src="img/banner.jpg" alt="Bible Lit with Dr. David Eadie, a Victory University series"></div>
@@ -308,7 +336,7 @@ function review(){if(!PREVIEW&&today()<WEEKS[51].open){app.innerHTML=`<div class
  app.innerHTML=`<p class="kick">YEAR IN REVIEW</p><h1>Looking Back on the Year</h1>
  <p>You have followed the story from creation to new creation. Review your notes and identify how your understanding and habits have changed.</p>
  ${ribbon()}<p class="meta">${r} of ${TOTAL} chapters read.${left.length?` Readings still to finish: ${esc(left.join("; "))}.`:" You've read the whole Bible."}</p>
- <div class="card"><h3>Final Exam</h3><p class="meta">50 questions from Genesis to Revelation.</p><a class="btn g" href="#exam-final">Take the Final Exam</a></div>
+ <div class="card"><h3>Final Exam and Reflection Paper</h3><p class="meta">50 questions from Genesis to Revelation, and a ${PAPER_MIN}–${PAPER_MAX} word paper that brings the year together.</p><div class="row"><a class="btn g" href="#exam-final">Take the Final Exam</a><a class="btn o" href="#paper">Final Reflection Paper</a></div></div>
  <div class="card">${REVIEW.map(([k,l])=>field("v-"+k,l,S.rev[k])).join("")}${field("v-date","Completion date",S.rev.date)}<div class="saved" id="vs"></div></div>`;
  bindSave("textarea",t=>{S.rev[t.id.slice(2)]=t.value},document.getElementById("vs"))}
 
@@ -323,13 +351,13 @@ function backup(){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))
  const mark=()=>{S.bk=Date.now();save()};
  document.getElementById("cp").onclick=async()=>{const m=document.getElementById("cm");try{await navigator.clipboard.writeText(code);mark();m.textContent="Copied. Now paste it somewhere safe."}catch(e){document.getElementById("c").select();mark();m.textContent="Select the code above and copy it."}};
  document.getElementById("rsb").onclick=()=>{const m=document.getElementById("rm");try{const v=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("p").value.trim()))));
-  if(!v||typeof v.done!=="object")throw 0;S={done:v.done||{},r:v.r||{},chk:v.chk||{},me:v.me||{},rev:v.rev||{},bk:v.bk,ex:v.ex||{}};m.textContent=save()?"Restored. Welcome back.":"Restored for now, but this browser won't keep it."}catch(e){m.textContent="That code didn't work. Check that you copied all of it."}}}
+  if(!v||typeof v.done!=="object")throw 0;S={done:v.done||{},r:v.r||{},chk:v.chk||{},me:v.me||{},rev:v.rev||{},bk:v.bk,ex:v.ex||{},paper:v.paper||{}};m.textContent=save()?"Restored. Welcome back.":"Restored for now, but this browser won't keep it."}catch(e){m.textContent="That code didn't work. Check that you copied all of it."}}}
 
 function route(){const h=location.hash.slice(1)||"home";
  if(h==="preview"){PREVIEW=true;try{localStorage.setItem("biblelit27-preview","1")}catch(e){}location.hash="home";return}
  const m=h.match(/^week-(\d+)$/);
  const xm=h.match(/^exam-(q[1-4]|final)$/);
- if(xm)exam(xm[1]);else if(m)week(+m[1]);else if(h==="orientation")orientation();else if(h==="review")review();else if(h==="backup")backup();else home();
+ if(h==="paper")paper();else if(xm)exam(xm[1]);else if(m)week(+m[1]);else if(h==="orientation")orientation();else if(h==="review")review();else if(h==="backup")backup();else home();
  window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}

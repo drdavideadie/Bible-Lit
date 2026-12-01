@@ -242,6 +242,27 @@ function paper(){if(!paperOpen()){app.innerHTML=`<div class="lock card"><p class
   try{await fetch(REPORT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"paper",name:P.name,passage:P.passage,words:n,text:P.text.slice(0,45000),revision:(P.revisions||0)+1})});
    P.revisions=(P.revisions||0)+1;P.sent=Date.now();save();m.textContent="Your paper was submitted to Victory U. You can revise and submit again anytime before December 31."}
   catch(e){m.textContent="Your paper couldn't be submitted. It's still saved here. Check your connection and try again."}}}
+function postReport(p){return fetch(REPORT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)})}
+let regSending=false;
+async function sendReg(){const R=S.reg;if(!R||R.sent||!REPORT_URL||regSending)return;regSending=true;try{await postReport({type:"register",first:R.first,last:R.last,email:R.email,optin:R.optin});R.sent=Date.now();save()}catch(e){}regSending=false}
+function landing(){document.querySelector("header nav").style.display="none";
+ app.innerHTML=`<div class="hero"><img src="img/banner.jpg" alt="Bible Lit with Dr. David Eadie, a Victory University series"></div>
+ <h1 class="motto">Read it. <b>Understand it.</b> Live it.</h1>
+ <p>Welcome to <b>Bible Lit 2027</b>, a 52-week journey through all 66 books of the Bible with Dr. David Eadie and Victory University. Week 1 begins Monday, January 4, 2027.</p>
+ <ul class="fw"><li>A weekly reading plan, with readings that open each Monday</li><li>A Bible Lit episode and study notes every week</li><li>A journal to record what you notice and learn</li><li>Quarterly exams and a final reflection paper</li></ul>
+ <form class="card" id="regf" novalidate><h3>Join Bible Lit</h3><p class="meta">Enter your name and email to get started. It only takes a moment.</p>
+ <div class="q"><label for="rf">First name</label><input class="name" id="rf" autocomplete="given-name" required></div>
+ <div class="q"><label for="rl">Last name</label><input class="name" id="rl" autocomplete="family-name" required></div>
+ <div class="q"><label for="re">Email</label><input class="name" id="re" type="email" inputmode="email" autocomplete="email" required></div>
+ <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font:14px/1.45 Montserrat,sans-serif;margin:0 0 14px"><input type="checkbox" id="ro" checked style="width:22px;height:22px;accent-color:#d29f3c;flex:none"> Send me Bible Lit updates and reminders from Victory U by email.</label>
+ <button class="btn g" type="submit" style="width:100%">Start Bible Lit</button><p class="saved" id="rmsg"></p>
+ <p class="meta">Your name and email go only to Victory U. Your reading progress and journal stay on your device.</p></form>
+ <p class="meta">Already joined on another device? Sign up again here, then use Back up &amp; move to bring your progress over.</p>`;
+ document.getElementById("regf").onsubmit=e=>{e.preventDefault();const f=document.getElementById("rf").value.trim(),l=document.getElementById("rl").value.trim(),em=document.getElementById("re").value.trim(),m=document.getElementById("rmsg");
+  if(!f||!l){m.textContent="Please enter your first and last name.";return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent="Please enter a valid email address.";document.getElementById("re").focus();return}
+  S.reg={first:f,last:l,email:em,optin:document.getElementById("ro").checked,at:Date.now()};S.me.name=S.me.name||f+" "+l;save();sendReg();
+  document.querySelector("header nav").style.display="";location.hash="orientation";route()}}
 function home(){const r=readSet().size,c=curWeek(),st=started();
   const after=today()>WEEKS[51].open;
   app.innerHTML=`<div class="hero"><img src="img/banner.jpg" alt="Bible Lit with Dr. David Eadie, a Victory University series"></div>
@@ -352,9 +373,11 @@ function backup(){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))
  const mark=()=>{S.bk=Date.now();save()};
  document.getElementById("cp").onclick=async()=>{const m=document.getElementById("cm");try{await navigator.clipboard.writeText(code);mark();m.textContent="Copied. Now paste it somewhere safe."}catch(e){document.getElementById("c").select();mark();m.textContent="Select the code above and copy it."}};
  document.getElementById("rsb").onclick=()=>{const m=document.getElementById("rm");try{const v=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("p").value.trim()))));
-  if(!v||typeof v.done!=="object")throw 0;S={done:v.done||{},r:v.r||{},chk:v.chk||{},me:v.me||{},rev:v.rev||{},bk:v.bk,ex:v.ex||{},paper:v.paper||{}};m.textContent=save()?"Restored. Welcome back.":"Restored for now, but this browser won't keep it."}catch(e){m.textContent="That code didn't work. Check that you copied all of it."}}}
+  if(!v||typeof v.done!=="object")throw 0;S={done:v.done||{},r:v.r||{},chk:v.chk||{},me:v.me||{},rev:v.rev||{},bk:v.bk,ex:v.ex||{},paper:v.paper||{},reg:v.reg||S.reg};m.textContent=save()?"Restored. Welcome back.":"Restored for now, but this browser won't keep it."}catch(e){m.textContent="That code didn't work. Check that you copied all of it."}}}
 
 function route(){const h=location.hash.slice(1)||"home";
+ if(!S.reg&&!PREVIEW&&h!=="preview"){landing();window.scrollTo(0,0);return}
+ sendReg();
  if(h==="preview"){PREVIEW=true;try{localStorage.setItem("biblelit27-preview","1")}catch(e){}location.hash="home";return}
  const m=h.match(/^week-(\d+)$/);
  const xm=h.match(/^exam-(q[1-4]|final)$/);

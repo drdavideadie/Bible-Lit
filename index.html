@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible Lit 2027</title>
+<meta name="theme-color" content="#0b1630">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bible Lit">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Victory U brand — confident, collegiate, premium; a study companion with SWAG, not a church flyer.
+   IDEA: the Bible Lit banner come to life — a lamplit study desk at night, gold light on a navy field.
+   PICTURE: the Bible Lit / Victory University banner as the home hero, then "The Story Line" ribbon filling with gold.
+   COLOUR and TYPE: midnight navy #0B1630 + black, brand gold #E7B862, white; Anton display (BIBLE LIT), Montserrat labels, EB Garamond reading text.
+   LAYOUT: navy masthead with both logos; single reading column; light theme keeps navy masthead and gold accents on white. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#060b17);--panel:light-dark(#ffffff,#0d1933);--ink:light-dark(#0b1630,#f3f1ea);
+--soft:light-dark(#4c5872,#a9b3c9);--navy:#0b1630;--gold:light-dark(#9a6c12,#e7b862);--goldb:#e7b862;
+--line:light-dark(#dfe3ec,#1d2c4f);--rib:light-dark(#dfe3ec,#16264a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+.lab,button,label,.meta,input,textarea,.kick,.nav a,.btn{font-family:Montserrat,"Source Sans 3",system-ui,sans-serif}
+header{background:linear-gradient(180deg,#0b1630,#060b17);color:#fff;padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #e7b862}
+header a{color:#fff;text-decoration:none}
+.brand{display:flex;align-items:center;gap:12px}.brand img{display:block;height:54px;width:auto}
+.brand .crest{height:50px;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 62%,transparent 72%);mask:radial-gradient(circle,#000 62%,transparent 72%)}
+.brand .sep{width:1px;height:38px;background:#e7b862;opacity:.7}
+.nav{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav a{flex:none}.nav a{font-weight:600;font-size:14px;padding:10px 11px;border-radius:8px;color:#e9edf6}
+.nav a:hover,.nav a:focus-visible{background:rgba(231,184,98,.16);color:#e7b862}
+main{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,40px) max(5vw,16px) 64px}
+h1{font:400 clamp(34px,6.5vw,52px)/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0 0 10px;text-wrap:balance}
+h2{font:400 26px/1.1 Anton,Impact,sans-serif;letter-spacing:.02em;margin:36px 0 12px;text-wrap:balance}
+h3{font:700 17px/1.3 Montserrat,sans-serif;margin:0 0 8px}
+p{margin:0 0 12px}.meta{color:var(--soft);font-size:14px}
+.tag{font:italic 20px/1.3 "EB Garamond",Georgia,serif;color:var(--gold);margin-bottom:18px}
+.kick{font-weight:700;font-size:12px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase}
+.hero{margin:0 0 18px;border-radius:16px;overflow:hidden;background:#060b17;box-shadow:0 10px 30px rgba(6,11,23,.35)}
+.hero img{display:block;width:100%;height:auto}
+.motto{font:400 clamp(22px,4.6vw,34px)/1.1 Anton,Impact,sans-serif;letter-spacing:.02em;margin:6px 0 6px}.motto b{color:var(--gold);font-weight:400}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.story{margin:22px 0 8px}
+.rib{display:flex;height:46px;gap:2px;border-radius:6px;overflow:hidden;background:var(--bg)}
+.rib .bk{background:var(--rib);position:relative}.rib .bk i{position:absolute;inset:auto 0 0 0;background:linear-gradient(#f3cf86,#c9962e);height:0;transition:height .6s}
+.rib .gap{flex:0 0 6px}
+.ribl{display:flex;justify-content:space-between;font:600 12px Montserrat,sans-serif;color:var(--soft);margin-top:6px}
+.big{font:400 clamp(44px,9vw,68px)/1 Anton,Impact,sans-serif;color:var(--gold)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(231,184,98,.45)}
+.btn.g{background:linear-gradient(#f0c877,#d29f3c);color:#0b1630;box-shadow:none}.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e7b862;outline-offset:2px}
+.weeks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.weeks a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none;min-height:44px;height:100%}
+.weeks a:hover{border-color:var(--gold)}
+.weeks .t{font:400 21px/1.15 Anton,Impact,sans-serif;letter-spacing:.01em;display:block;margin:4px 0}
+.weeks .rd{font:14px/1.35 "EB Garamond",Georgia,serif;color:var(--soft);display:block}
+.weeks .lk{opacity:.6}.weeks .cur{border:2px solid var(--gold)}
+.bar{height:6px;background:var(--rib);border-radius:3px;margin-top:8px;overflow:hidden}.bar b{display:block;height:100%;background:var(--goldb)}
+.days{list-style:none;padding:0;margin:0}
+.days li{border-bottom:1px solid var(--line)}.days li:last-child{border:0}
+.days label{display:flex;gap:14px;align-items:center;padding:12px 2px;cursor:pointer;min-height:52px}
+.days input,.chk input{width:24px;height:24px;accent-color:#d29f3c;flex:none}
+.days .d{font:700 13px Montserrat,sans-serif;color:var(--soft);width:104px;flex:none;white-space:nowrap}
+.days .r{font:18px/1.4 "EB Garamond",Georgia,serif}.days .done .r{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--gold)}
+.days .rf .r{font-style:italic}
+.chk{display:flex;gap:10px 22px;flex-wrap:wrap;margin:14px 0 4px}
+.chk label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+.q{margin:0 0 18px}.q label{display:block;font:700 14px/1.35 Montserrat,sans-serif;margin-bottom:6px}
+textarea{width:100%;min-height:90px;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.saved{font:600 12px Montserrat,sans-serif;color:var(--soft);min-height:18px}
+ol.fw{padding-left:22px;margin:6px 0}ol.fw li{margin-bottom:10px}
+.skills{border-collapse:collapse;width:100%}.skills td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top}
+.skills td:first-child{font:700 14px Montserrat,sans-serif;color:var(--gold);width:9.5em}
+.catch{list-style:none;padding:0;margin:0}.catch li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.catch a{color:var(--gold);font-weight:700;font-family:Montserrat,sans-serif;font-size:14px;white-space:nowrap}
+a{color:var(--gold)}
+.lock{text-align:center;padding:40px 20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.notes details{border-top:1px solid var(--line);padding:4px 0}
+.notes summary{cursor:pointer;font:700 16px/1.3 Montserrat,sans-serif;color:var(--ink);padding:12px 0;min-height:44px;list-style-position:outside}
+.notes summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.notes h3{font-size:18px;margin:16px 0 6px}
+.notes blockquote{margin:12px 0;padding:4px 0 4px 16px;border-left:3px solid var(--goldb);font-style:italic}
+.notes ul,.notes ol{padding-left:22px}.notes li{margin-bottom:6px}.notes li p{margin:0}
+.notes .tw{overflow-x:auto;margin:10px 0}
+.notes table{border-collapse:collapse;width:100%;font-size:15px}.notes th,.notes td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.notes th{font-family:Montserrat,sans-serif;font-size:13px;color:var(--gold)}.notes td p,.notes th p{margin:0}
+.intro p{margin-bottom:8px}
+footer{text-align:center;color:var(--soft);font:13px/1.6 Montserrat,sans-serif;padding:24px 16px 40px;border-top:1px solid var(--line)}footer img{height:64px;display:block;margin:0 auto 8px;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 62%,transparent 72%);mask:radial-gradient(circle,#000 62%,transparent 72%)}
+@media(max-width:600px){header{padding:10px 12px 4px}.brand img{height:50px}.brand .crest{height:48px}.nav{width:100%;margin:0 -6px}.nav a{font-size:13px;padding:10px 7px}.days .d{width:94px;font-size:12px}.skills td{display:block;width:auto!important;border:0;padding:2px 0}.skills tr{display:block;border-top:1px solid var(--line);padding:10px 0}}
+@media(prefers-reduced-motion:reduce){.rib .bk i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#home" aria-label="Bible Lit 2027 home"><img src="img/biblelit.png" alt="Bible Lit"><span class="sep"></span><img class="crest" src="img/crest.png" alt="Victory University"></a>
+  <nav class="nav"><a href="#home">Home</a><a href="#orientation">Start here</a><a href="#review">Year in review</a><a href="https://storage1.snappages.site/CSRHF8/assets/files/Bible-Lit-2027-Participant-Guide.pdf" target="_blank" rel="noopener">Guide (PDF)</a><a href="#backup">Back up &amp; move</a></nav>
+</header>
+<main id="app"></main>
+<footer><img src="img/crest.png" alt="">Victory University · Victory Point · Springfield, MA<br>Read it. Understand it. Live it.</footer>
+<script>
+{
+/* ===== SETTINGS: edit these ===== */
+const EPISODES = {                          // week number : unlisted YouTube link
+  // 1: "https://youtu.be/XXXXXXXXXXX",
+};
+const GUIDE = "https://storage1.snappages.site/CSRHF8/assets/files/Bible-Lit-2027-Participant-Guide.pdf"; // Participant Guide PDF
+const ZOOM = "https://us06web.zoom.us/j/88382221586?pwd=7QtzGgAQHYOH8tJujPb1HS2RjoZgPK.1";   // Victory U Tuesday Bible Study
+const GROUP = "https://victorypoint.subspla.sh/link/groups/8bb166ad-d039-412e-9809-076d67e6663b"; // Victory U Bible Study discussion group
+/* ================================ */
+const START = new Date(2027,0,4);           // Week 1 opens Monday, Jan 4, 2027 (from the Participant Guide)
+const PLAN = [["In the Beginning","Genesis 1–25","Creation, fall, flood, Babel, Abraham, and covenant.",[["Mon · Jan 4","Genesis 1–5"],["Tue · Jan 5","Genesis 6–9"],["Wed · Jan 6","Genesis 10–13"],["Thu · Jan 7","Genesis 14–17"],["Fri · Jan 8","Genesis 18–21"],["Sat · Jan 9","Genesis 22–25"],["Sun · Jan 10","Reflect and complete unfinished reading"]]],["The Family God Chose","Genesis 26–50","God's faithfulness through imperfect people; promise and providence.",[["Mon · Jan 11","Genesis 26–30"],["Tue · Jan 12","Genesis 31–34"],["Wed · Jan 13","Genesis 35–38"],["Thu · Jan 14","Genesis 39–42"],["Fri · Jan 15","Genesis 43–46"],["Sat · Jan 16","Genesis 47–50"],["Sun · Jan 17","Reflect and complete unfinished reading"]]],["Let My People Go","Exodus 1–20","Deliverance, Passover, covenant, and the identity of God's people.",[["Mon · Jan 18","Exodus 1–4"],["Tue · Jan 19","Exodus 5–8"],["Wed · Jan 20","Exodus 9–11"],["Thu · Jan 21","Exodus 12–14"],["Fri · Jan 22","Exodus 15–17"],["Sat · Jan 23","Exodus 18–20"],["Sun · Jan 24","Reflect and complete unfinished reading"]]],["Covenant, Tabernacle, and Presence","Exodus 21–40","Holiness, worship, covenant failure, and God's presence.",[["Mon · Jan 25","Exodus 21–24"],["Tue · Jan 26","Exodus 25–28"],["Wed · Jan 27","Exodus 29–31"],["Thu · Jan 28","Exodus 32–34"],["Fri · Jan 29","Exodus 35–37"],["Sat · Jan 30","Exodus 38–40"],["Sun · Jan 31","Reflect and complete unfinished reading"]]],["Why Leviticus Is Not Boring","Leviticus 1–27","Sacrifice, atonement, priesthood, purity, and holiness.",[["Mon · Feb 1","Leviticus 1–5"],["Tue · Feb 2","Leviticus 6–10"],["Wed · Feb 3","Leviticus 11–15"],["Thu · Feb 4","Leviticus 16–19"],["Fri · Feb 5","Leviticus 20–23"],["Sat · Feb 6","Leviticus 24–27"],["Sun · Feb 7","Reflect and complete unfinished reading"]]],["The Wilderness Generation","Numbers 1–18","Trust, rebellion, leadership, and life in the wilderness.",[["Mon · Feb 8","Numbers 1–3"],["Tue · Feb 9","Numbers 4–6"],["Wed · Feb 10","Numbers 7–9"],["Thu · Feb 11","Numbers 10–12"],["Fri · Feb 12","Numbers 13–15"],["Sat · Feb 13","Numbers 16–18"],["Sun · Feb 14","Reflect and complete unfinished reading"]]],["When a Generation Will Not Learn","Numbers 19–36","Consequences, grace, transition, and preparation for the land.",[["Mon · Feb 15","Numbers 19–21"],["Tue · Feb 16","Numbers 22–24"],["Wed · Feb 17","Numbers 25–27"],["Thu · Feb 18","Numbers 28–30"],["Fri · Feb 19","Numbers 31–33"],["Sat · Feb 20","Numbers 34–36"],["Sun · Feb 21","Reflect and complete unfinished reading"]]],["Remember Before You Enter","Deuteronomy 1–34","Memory, love, covenant faithfulness, and Moses' final words.",[["Mon · Feb 22","Deuteronomy 1–6"],["Tue · Feb 23","Deuteronomy 7–12"],["Wed · Feb 24","Deuteronomy 13–18"],["Thu · Feb 25","Deuteronomy 19–24"],["Fri · Feb 26","Deuteronomy 25–29"],["Sat · Feb 27","Deuteronomy 30–34"],["Sun · Feb 28","Reflect and complete unfinished reading"]]],["Entering the Promise","Joshua 1–24","Promise, inheritance, leadership transition, and covenant loyalty.",[["Mon · Mar 1","Joshua 1–4"],["Tue · Mar 2","Joshua 5–8"],["Wed · Mar 3","Joshua 9–12"],["Thu · Mar 4","Joshua 13–16"],["Fri · Mar 5","Joshua 17–20"],["Sat · Mar 6","Joshua 21–24"],["Sun · Mar 7","Reflect and complete unfinished reading"]]],["Everybody Did What Was Right to Them","Judges 1–21; Ruth 1–4","Rebellion's repeated cycle and Ruth's quiet faithfulness.",[["Mon · Mar 8","Judges 1–5"],["Tue · Mar 9","Judges 6–9"],["Wed · Mar 10","Judges 10–13"],["Thu · Mar 11","Judges 14–17"],["Fri · Mar 12","Judges 18–21"],["Sat · Mar 13","Ruth 1–4"],["Sun · Mar 14","Reflect and complete unfinished reading"]]],["Give Us a King","1 Samuel 1–31","Samuel, Saul, David, obedience, and the danger of appearances.",[["Mon · Mar 15","1 Samuel 1–6"],["Tue · Mar 16","1 Samuel 7–11"],["Wed · Mar 17","1 Samuel 12–16"],["Thu · Mar 18","1 Samuel 17–21"],["Fri · Mar 19","1 Samuel 22–26"],["Sat · Mar 20","1 Samuel 27–31"],["Sun · Mar 21","Reflect and complete unfinished reading"]]],["David and the Burden of Kingship","2 Samuel 1–24","Covenant, kingship, moral failure, and lasting consequences.",[["Mon · Mar 22","2 Samuel 1–4"],["Tue · Mar 23","2 Samuel 5–8"],["Wed · Mar 24","2 Samuel 9–12"],["Thu · Mar 25","2 Samuel 13–16"],["Fri · Mar 26","2 Samuel 17–20"],["Sat · Mar 27","2 Samuel 21–24"],["Sun · Mar 28","Reflect and complete unfinished reading"]]],["Solomon: Wisdom, Wealth, and Warning","1 Kings 1–11; Psalms 1–15","Wisdom, worship, compromise, and the heart. The Psalms are a separate poetry reading, not a claim about Solomonic authorship.",[["Mon · Mar 29","1 Kings 1–5"],["Tue · Mar 30","1 Kings 6–10"],["Wed · Mar 31","1 Kings 11; Psalms 1–3"],["Thu · Apr 1","Psalms 4–7"],["Fri · Apr 2","Psalms 8–11"],["Sat · Apr 3","Psalms 12–15"],["Sun · Apr 4","Reflect and complete unfinished reading"]]],["A Kingdom Divided","1 Kings 12–22; 2 Kings 1–12","Idolatry, division, prophetic confrontation, Elijah, and Elisha.",[["Mon · Apr 5","1 Kings 12–15"],["Tue · Apr 6","1 Kings 16–19"],["Wed · Apr 7","1 Kings 20–22; 2 Kings 1"],["Thu · Apr 8","2 Kings 2–5"],["Fri · Apr 9","2 Kings 6–9"],["Sat · Apr 10","2 Kings 10–12"],["Sun · Apr 11","Reflect and complete unfinished reading"]]],["The Kingdom Falls","2 Kings 13–25","Persistent rebellion, warnings, exile, and judgment.",[["Mon · Apr 12","2 Kings 13–15"],["Tue · Apr 13","2 Kings 16–17"],["Wed · Apr 14","2 Kings 18–19"],["Thu · Apr 15","2 Kings 20–21"],["Fri · Apr 16","2 Kings 22–23"],["Sat · Apr 17","2 Kings 24–25"],["Sun · Apr 18","Reflect and complete unfinished reading"]]],["Retelling Israel's Story","1 Chronicles 1–29","Genealogy, identity, David, worship, and remembering Israel's past.",[["Mon · Apr 19","1 Chronicles 1–5"],["Tue · Apr 20","1 Chronicles 6–10"],["Wed · Apr 21","1 Chronicles 11–15"],["Thu · Apr 22","1 Chronicles 16–20"],["Fri · Apr 23","1 Chronicles 21–25"],["Sat · Apr 24","1 Chronicles 26–29"],["Sun · Apr 25","Reflect and complete unfinished reading"]]],["Temple, Kings, and Collapse","2 Chronicles 1–36","Temple, reform, rebellion, judgment, and hope beyond exile.",[["Mon · Apr 26","2 Chronicles 1–6"],["Tue · Apr 27","2 Chronicles 7–12"],["Wed · Apr 28","2 Chronicles 13–18"],["Thu · Apr 29","2 Chronicles 19–24"],["Fri · Apr 30","2 Chronicles 25–30"],["Sat · May 1","2 Chronicles 31–36"],["Sun · May 2","Reflect and complete unfinished reading"]]],["Coming Home and Living in Diaspora","Ezra 1–10; Nehemiah 1–13; Esther 1–10","Rebuilding in Judah and Jewish life in Persia; restoration and providence.",[["Mon · May 3","Ezra 1–6"],["Tue · May 4","Ezra 7–10; Nehemiah 1–2"],["Wed · May 5","Nehemiah 3–8"],["Thu · May 6","Nehemiah 9–13"],["Fri · May 7","Esther 1–5"],["Sat · May 8","Esther 6–10"],["Sun · May 9","Reflect and complete unfinished reading"]]],["When Life Does Not Make Sense","Job 1–42","Suffering, simplistic answers, human limits, and God's wisdom.",[["Mon · May 10","Job 1–7"],["Tue · May 11","Job 8–14"],["Wed · May 12","Job 15–21"],["Thu · May 13","Job 22–28"],["Fri · May 14","Job 29–35"],["Sat · May 15","Job 36–42"],["Sun · May 16","Reflect and complete unfinished reading"]]],["Learning to Pray the Bible","Psalms 16–50","Lament, praise, fear, trust, confession, and worship.",[["Mon · May 17","Psalms 16–21"],["Tue · May 18","Psalms 22–27"],["Wed · May 19","Psalms 28–33"],["Thu · May 20","Psalms 34–39"],["Fri · May 21","Psalms 40–45"],["Sat · May 22","Psalms 46–50"],["Sun · May 23","Reflect and complete unfinished reading"]]],["God in the Middle of Real Life","Psalms 51–100","Repentance, kingship, suffering, faithfulness, and hope.",[["Mon · May 24","Psalms 51–59"],["Tue · May 25","Psalms 60–68"],["Wed · May 26","Psalms 69–76"],["Thu · May 27","Psalms 77–84"],["Fri · May 28","Psalms 85–92"],["Sat · May 29","Psalms 93–100"],["Sun · May 30","Reflect and complete unfinished reading"]]],["Let Everything Praise","Psalms 101–150","Pilgrimage, remembrance, God's reign, and the movement toward praise.",[["Mon · May 31","Psalms 101–109"],["Tue · Jun 1","Psalms 110–118"],["Wed · Jun 2","Psalms 119–126"],["Thu · Jun 3","Psalms 127–134"],["Fri · Jun 4","Psalms 135–142"],["Sat · Jun 5","Psalms 143–150"],["Sun · Jun 6","Reflect and complete unfinished reading"]]],["Wisdom for the Real World","Proverbs 1–31","Speech, relationships, work, money, discipline, and character.",[["Mon · Jun 7","Proverbs 1–6"],["Tue · Jun 8","Proverbs 7–11"],["Wed · Jun 9","Proverbs 12–16"],["Thu · Jun 10","Proverbs 17–21"],["Fri · Jun 11","Proverbs 22–26"],["Sat · Jun 12","Proverbs 27–31"],["Sun · Jun 13","Reflect and complete unfinished reading"]]],["Meaning, Love, and Life","Ecclesiastes 1–12; Song of Songs 1–8","Mortality, joy, love, desire, and human limitations.",[["Mon · Jun 14","Ecclesiastes 1–4"],["Tue · Jun 15","Ecclesiastes 5–8"],["Wed · Jun 16","Ecclesiastes 9–11"],["Thu · Jun 17","Ecclesiastes 12; Song of Songs 1–2"],["Fri · Jun 18","Song of Songs 3–5"],["Sat · Jun 19","Song of Songs 6–8"],["Sun · Jun 20","Reflect and complete unfinished reading"]]],["Holy, Holy, Holy","Isaiah 1–39","Holiness, injustice, judgment, trust, and messianic hope.",[["Mon · Jun 21","Isaiah 1–7"],["Tue · Jun 22","Isaiah 8–14"],["Wed · Jun 23","Isaiah 15–21"],["Thu · Jun 24","Isaiah 22–27"],["Fri · Jun 25","Isaiah 28–33"],["Sat · Jun 26","Isaiah 34–39"],["Sun · Jun 27","Reflect and complete unfinished reading"]]],["Comfort My People","Isaiah 40–66","Restoration, the Servant, salvation, and new creation.",[["Mon · Jun 28","Isaiah 40–44"],["Tue · Jun 29","Isaiah 45–49"],["Wed · Jun 30","Isaiah 50–54"],["Thu · Jul 1","Isaiah 55–58"],["Fri · Jul 2","Isaiah 59–62"],["Sat · Jul 3","Isaiah 63–66"],["Sun · Jul 4","Reflect and complete unfinished reading"]]],["The Weeping Prophet","Jeremiah 1–29","Prophetic calling, covenant failure, false confidence, and exile.",[["Mon · Jul 5","Jeremiah 1–5"],["Tue · Jul 6","Jeremiah 6–10"],["Wed · Jul 7","Jeremiah 11–15"],["Thu · Jul 8","Jeremiah 16–20"],["Fri · Jul 9","Jeremiah 21–25"],["Sat · Jul 10","Jeremiah 26–29"],["Sun · Jul 11","Reflect and complete unfinished reading"]]],["Judgment, Tears, and Hope","Jeremiah 30–52; Lamentations 1–5","New covenant, destruction, grief, judgment, and hope.",[["Mon · Jul 12","Jeremiah 30–34"],["Tue · Jul 13","Jeremiah 35–39"],["Wed · Jul 14","Jeremiah 40–44"],["Thu · Jul 15","Jeremiah 45–49"],["Fri · Jul 16","Jeremiah 50–52; Lamentations 1"],["Sat · Jul 17","Lamentations 2–5"],["Sun · Jul 18","Reflect and complete unfinished reading"]]],["God's Glory in Exile","Ezekiel 1–24","Symbolism, glory, prophetic signs, responsibility, and judgment.",[["Mon · Jul 19","Ezekiel 1–4"],["Tue · Jul 20","Ezekiel 5–8"],["Wed · Jul 21","Ezekiel 9–12"],["Thu · Jul 22","Ezekiel 13–16"],["Fri · Jul 23","Ezekiel 17–20"],["Sat · Jul 24","Ezekiel 21–24"],["Sun · Jul 25","Reflect and complete unfinished reading"]]],["Dry Bones Can Live","Ezekiel 25–48","Restoration, resurrection imagery, a new heart, and God's presence.",[["Mon · Jul 26","Ezekiel 25–28"],["Tue · Jul 27","Ezekiel 29–32"],["Wed · Jul 28","Ezekiel 33–36"],["Thu · Jul 29","Ezekiel 37–40"],["Fri · Jul 30","Ezekiel 41–44"],["Sat · Jul 31","Ezekiel 45–48"],["Sun · Aug 1","Reflect and complete unfinished reading"]]],["Faithful in Babylon","Daniel 1–12","Faithfulness under empire, symbolic visions, sovereignty, and hope.",[["Mon · Aug 2","Daniel 1–2"],["Tue · Aug 3","Daniel 3–4"],["Wed · Aug 4","Daniel 5–6"],["Thu · Aug 5","Daniel 7–8"],["Fri · Aug 6","Daniel 9–10"],["Sat · Aug 7","Daniel 11–12"],["Sun · Aug 8","Reflect and complete unfinished reading"]]],["Unfaithful People and Faithful Love","Hosea 1–14; Joel 1–3; Amos 1–9","Covenant love, justice, repentance, judgment, and restoration.",[["Mon · Aug 9","Hosea 1–5"],["Tue · Aug 10","Hosea 6–10"],["Wed · Aug 11","Hosea 11–14"],["Thu · Aug 12","Joel 1–3; Amos 1"],["Fri · Aug 13","Amos 2–5"],["Sat · Aug 14","Amos 6–9"],["Sun · Aug 15","Reflect and complete unfinished reading"]]],["The Prophets You Have Been Skipping","Obadiah; Jonah 1–4; Micah 1–7; Nahum 1–3; Habakkuk 1–3; Zephaniah 1–3","Justice, mercy, nations, judgment, and faithful waiting.",[["Mon · Aug 16","Obadiah; Jonah 1–3"],["Tue · Aug 17","Jonah 4; Micah 1–3"],["Wed · Aug 18","Micah 4–7"],["Thu · Aug 19","Nahum 1–3"],["Fri · Aug 20","Habakkuk 1–3"],["Sat · Aug 21","Zephaniah 1–3"],["Sun · Aug 22","Reflect and complete unfinished reading"]]],["Rebuilding After Exile","Haggai 1–2; Zechariah 1–14; Malachi 1–4","Temple, restoration, complacency, messianic hope, and waiting.",[["Mon · Aug 23","Haggai 1–2; Zechariah 1–2"],["Tue · Aug 24","Zechariah 3–6"],["Wed · Aug 25","Zechariah 7–9"],["Thu · Aug 26","Zechariah 10–12"],["Fri · Aug 27","Zechariah 13–14; Malachi 1"],["Sat · Aug 28","Malachi 2–4"],["Sun · Aug 29","Reflect and complete unfinished reading"]]],["The King Has Arrived","Matthew 1–28","Kingdom, fulfillment, discipleship, and Jesus as Messiah.",[["Mon · Aug 30","Matthew 1–5"],["Tue · Aug 31","Matthew 6–10"],["Wed · Sep 1","Matthew 11–15"],["Thu · Sep 2","Matthew 16–20"],["Fri · Sep 3","Matthew 21–24"],["Sat · Sep 4","Matthew 25–28"],["Sun · Sep 5","Reflect and complete unfinished reading"]]],["Immediately: Jesus According to Mark","Mark 1–16","Action, authority, discipleship, suffering, and Jesus' identity.",[["Mon · Sep 6","Mark 1–3"],["Tue · Sep 7","Mark 4–6"],["Wed · Sep 8","Mark 7–9"],["Thu · Sep 9","Mark 10–12"],["Fri · Sep 10","Mark 13–14"],["Sat · Sep 11","Mark 15–16"],["Sun · Sep 12","Reflect and complete unfinished reading"]]],["Good News for Everybody","Luke 1–24","Outsiders, reversal, prayer, the Spirit, and salvation.",[["Mon · Sep 13","Luke 1–4"],["Tue · Sep 14","Luke 5–8"],["Wed · Sep 15","Luke 9–12"],["Thu · Sep 16","Luke 13–16"],["Fri · Sep 17","Luke 17–20"],["Sat · Sep 18","Luke 21–24"],["Sun · Sep 19","Reflect and complete unfinished reading"]]],["That You May Believe","John 1–21","Signs, belief, life, light, glory, and Jesus' relation to the Father.",[["Mon · Sep 20","John 1–4"],["Tue · Sep 21","John 5–8"],["Wed · Sep 22","John 9–12"],["Thu · Sep 23","John 13–15"],["Fri · Sep 24","John 16–18"],["Sat · Sep 25","John 19–21"],["Sun · Sep 26","Reflect and complete unfinished reading"]]],["The Church Leaves Jerusalem","Acts 1–14","The Spirit, witness, persecution, and the gospel's expansion.",[["Mon · Sep 27","Acts 1–3"],["Tue · Sep 28","Acts 4–6"],["Wed · Sep 29","Acts 7–8"],["Thu · Sep 30","Acts 9–10"],["Fri · Oct 1","Acts 11–12"],["Sat · Oct 2","Acts 13–14"],["Sun · Oct 3","Reflect and complete unfinished reading"]]],["The Gospel Goes Global","Acts 15–28","Jew and Gentile, mission, conflict, cultural barriers, and Rome.",[["Mon · Oct 4","Acts 15–17"],["Tue · Oct 5","Acts 18–20"],["Wed · Oct 6","Acts 21–22"],["Thu · Oct 7","Acts 23–24"],["Fri · Oct 8","Acts 25–26"],["Sat · Oct 9","Acts 27–28"],["Sun · Oct 10","Reflect and complete unfinished reading"]]],["The Gospel Explained","Romans 1–16","Sin, justification, grace, union with Christ, and community.",[["Mon · Oct 11","Romans 1–3"],["Tue · Oct 12","Romans 4–6"],["Wed · Oct 13","Romans 7–9"],["Thu · Oct 14","Romans 10–12"],["Fri · Oct 15","Romans 13–14"],["Sat · Oct 16","Romans 15–16"],["Sun · Oct 17","Reflect and complete unfinished reading"]]],["A Messy Church and a Faithful God","1 Corinthians 1–16; 2 Corinthians 1–13","Division, holiness, gifts, resurrection, weakness, and reconciliation.",[["Mon · Oct 18","1 Corinthians 1–5"],["Tue · Oct 19","1 Corinthians 6–10"],["Wed · Oct 20","1 Corinthians 11–15"],["Thu · Oct 21","1 Corinthians 16; 2 Corinthians 1–4"],["Fri · Oct 22","2 Corinthians 5–9"],["Sat · Oct 23","2 Corinthians 10–13"],["Sun · Oct 24","Reflect and complete unfinished reading"]]],["Grace, Freedom, and the New Humanity","Galatians 1–6; Ephesians 1–6","Grace, freedom, identity in Christ, unity, and the church.",[["Mon · Oct 25","Galatians 1–2"],["Tue · Oct 26","Galatians 3–4"],["Wed · Oct 27","Galatians 5–6"],["Thu · Oct 28","Ephesians 1–2"],["Fri · Oct 29","Ephesians 3–4"],["Sat · Oct 30","Ephesians 5–6"],["Sun · Oct 31","Reflect and complete unfinished reading"]]],["Joy, Jesus, and Christian Maturity","Philippians 1–4; Colossians 1–4; Philemon","Humility, joy, Christ's supremacy, reconciliation, and maturity.",[["Mon · Nov 1","Philippians 1–2"],["Tue · Nov 2","Philippians 3–4"],["Wed · Nov 3","Colossians 1–2"],["Thu · Nov 4","Colossians 3"],["Fri · Nov 5","Colossians 4"],["Sat · Nov 6","Philemon"],["Sun · Nov 7","Reflect and complete unfinished reading"]]],["Jesus Is Coming. Now What?","1 Thessalonians 1–5; 2 Thessalonians 1–3","Hope, holiness, perseverance, resurrection, and Christ's return.",[["Mon · Nov 8","1 Thessalonians 1–2"],["Tue · Nov 9","1 Thessalonians 3–4"],["Wed · Nov 10","1 Thessalonians 5"],["Thu · Nov 11","2 Thessalonians 1"],["Fri · Nov 12","2 Thessalonians 2"],["Sat · Nov 13","2 Thessalonians 3"],["Sun · Nov 14","Reflect and complete unfinished reading"]]],["Leading the Church","1 Timothy 1–6; 2 Timothy 1–4; Titus 1–3","Doctrine, character, leadership, discipleship, and endurance.",[["Mon · Nov 15","1 Timothy 1–3"],["Tue · Nov 16","1 Timothy 4–5"],["Wed · Nov 17","1 Timothy 6; 2 Timothy 1"],["Thu · Nov 18","2 Timothy 2–3"],["Fri · Nov 19","2 Timothy 4; Titus 1"],["Sat · Nov 20","Titus 2–3"],["Sun · Nov 21","Reflect and complete unfinished reading"]]],["Jesus Is Better","Hebrews 1–13","Priesthood, covenant, sacrifice, faith, and perseverance.",[["Mon · Nov 22","Hebrews 1–3"],["Tue · Nov 23","Hebrews 4–5"],["Wed · Nov 24","Hebrews 6–7"],["Thu · Nov 25","Hebrews 8–9"],["Fri · Nov 26","Hebrews 10–11"],["Sat · Nov 27","Hebrews 12–13"],["Sun · Nov 28","Reflect and complete unfinished reading"]]],["Faith That Actually Works","James 1–5; 1 Peter 1–5; 2 Peter 1–3","Wisdom, faithful action, suffering, holiness, and endurance.",[["Mon · Nov 29","James 1–3"],["Tue · Nov 30","James 4–5"],["Wed · Dec 1","1 Peter 1–2"],["Thu · Dec 2","1 Peter 3–4"],["Fri · Dec 3","1 Peter 5; 2 Peter 1"],["Sat · Dec 4","2 Peter 2–3"],["Sun · Dec 5","Reflect and complete unfinished reading"]]],["Truth, Love, and Discernment","1 John 1–5; 2 John; 3 John; Jude","Assurance, love, false teaching, perseverance, and discernment.",[["Mon · Dec 6","1 John 1–2"],["Tue · Dec 7","1 John 3–4"],["Wed · Dec 8","1 John 5"],["Thu · Dec 9","2 John"],["Fri · Dec 10","3 John"],["Sat · Dec 11","Jude"],["Sun · Dec 12","Reflect and complete unfinished reading"]]],["How to Read Revelation","Revelation 1–7","Apocalyptic imagery, churches, witness, worship, and the Lamb.",[["Mon · Dec 13","Revelation 1–2"],["Tue · Dec 14","Revelation 3"],["Wed · Dec 15","Revelation 4"],["Thu · Dec 16","Revelation 5"],["Fri · Dec 17","Revelation 6"],["Sat · Dec 18","Revelation 7"],["Sun · Dec 19","Reflect and complete unfinished reading"]]],["The Beast, Babylon, and the Lamb","Revelation 8–18","Empire, allegiance, judgment, symbolism, and faithful witness.",[["Mon · Dec 20","Revelation 8–9"],["Tue · Dec 21","Revelation 10–11"],["Wed · Dec 22","Revelation 12–13"],["Thu · Dec 23","Revelation 14–15"],["Fri · Dec 24","Revelation 16–17"],["Sat · Dec 25","Revelation 18"],["Sun · Dec 26","Reflect and complete unfinished reading"]]],["Behold, I Make All Things New","Revelation 19–22","Christ's victory, judgment, New Jerusalem, and restored creation.",[["Mon · Dec 27","Revelation 19"],["Tue · Dec 28","Revelation 20"],["Wed · Dec 29","Revelation 21"],["Thu · Dec 30","Revelation 22"],["Fri · Dec 31","Reflect and complete unfinished reading"]]]];                      // [title, readSummary, watchFor, [[dayLabel, reading], ...]] from the Participant Guide
+
+const BOOKS=[["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],["Ecclesiastes",12],["Song of Songs",8],["Isaiah",66],["Jeremiah",52],["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],["Habakkuk",3],["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],["Romans",16],["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],["Philippians",4],["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],["Jude",1],["Revelation",22]];
+const BI={};BOOKS.forEach(([b],i)=>BI[b]=i);
+const TOTAL=1189,DAY=864e5;
+const chaps=r=>r.split(";").flatMap(p=>{p=p.trim();const m=p.match(/^(.+?) (\d+)(?:–(\d+))?$/);
+  if(m&&m[1] in BI){const o=[];for(let c=+m[2];c<=+(m[3]||m[2]);c++)o.push(m[1]+" "+c);return o}return p in BI?[p+" 1"]:[]});
+const WEEKS=PLAN.map(([title,read,watch,days],w)=>({title,read,watch,open:new Date(START.getTime()+w*7*DAY),
+  days:days.map(([lab,r])=>({lab,r,reflect:/^Reflect/.test(r),ch:chaps(r)}))}));
+const fmt=(d,o)=>d.toLocaleDateString("en-US",o||{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+const WELCOME=["Welcome to Bible Lit! I’m Dr. David Eadie, and I’m excited to walk through the Bible with you in 2027.", "Our goal is to read all 66 books of the Bible over 52 weeks, and grow in our understanding along the way. We’ll explore the people, places, and circumstances behind each book, pay attention to its literary features, and discover how it contributes to the larger story of Scripture centered on Jesus Christ.", "The name Bible Lit captures four parts of our journey: biblical literacy, understanding what the Bible says; biblical literature, recognizing how it communicates; being lit, bringing enthusiasm and commitment to studying and living God’s Word; and light, because God’s Word illuminates our path.", "Psalm 119:105 says, “Your word is a lamp to my feet and a light to my path.” As we study Scripture, we’re learning to walk in the light it provides—allowing God’s Word to shape our thinking, guide our decisions, and direct our steps.", "Your Participant Guide will help you stay connected to that journey. Inside, you’ll find weekly assignments, daily reading portions, checkboxes to track your progress, and space to record observations, questions, and responses to the weekly teaching.", "Each week, we’ll consider what the text reveals about God, how it connects to Christ and the broader biblical story, and what it calls us to believe or do. Bring your questions. Some passages will be familiar; others may challenge you or require a closer look. That’s part of learning.", "If you fall behind, keep going. Use the catch-up time, return to the schedule, and stay engaged. Let the guide help you build a steady habit without turning every missed checkbox into a reason to quit.", "Use January 1 through 3 to rest, recalibrate, and prepare. Our first reading week begins Monday, January 4, 2027.", "Have your Bible ready, keep your Participant Guide nearby, and come with a willingness to learn. By the end of the year, my hope is that you’ll understand Scripture more clearly, recognize connections you’ve never noticed, and grow in your faith and obedience to Christ.", "Welcome to Bible Lit.", "Read it. Understand it. Live it."];
+const PROMPTS=[["lit","One literary detail I noticed and its passage reference"],["god","One thing I learned about God"],["christ","One connection to Christ and the larger biblical story"],["q","One question I still have"],["resp","One way I will respond in my thinking or daily life"],["ep","Episode notes or discussion question"]];
+const REVIEW=[["book","A biblical book I understand better now and why"],["skill","A reading skill I can use with greater confidence"],["truth","A truth about God that reshaped my thinking"],["conn","A connection across Scripture that I want to explore further"],["live","A way this journey has changed how I live"],["next","My next step in reading and studying Scripture"]];
+
+let S={done:{},r:{},chk:{},me:{},rev:{}},PREVIEW=false;
+try{const v=JSON.parse(localStorage.getItem("biblelit27v2")||"null");if(v&&v.done)S=Object.assign(S,v);PREVIEW=localStorage.getItem("biblelit27-preview")==="1"}catch(e){}
+const save=()=>{try{localStorage.setItem("biblelit27v2",JSON.stringify(S));return true}catch(e){return false}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+const isOpen=w=>PREVIEW||today()>=WEEKS[w].open;
+const started=()=>today()>=START;
+const curWeek=()=>Math.max(0,Math.min(51,Math.floor((today()-START)/DAY/7)));
+const rdays=w=>WEEKS[w].days.map((d,i)=>[d,i]).filter(([d])=>!d.reflect);
+const weekDone=w=>rdays(w).filter(([,i])=>S.done[w+"-"+i]).length;
+const readSet=()=>{const r=new Set();WEEKS.forEach((W,w)=>W.days.forEach((d,i)=>{if(S.done[w+"-"+i])d.ch.forEach(c=>r.add(c))}));return r};
+const app=document.getElementById("app");
+
+function ribbon(){const r=readSet(),per=BOOKS.map(()=>0);r.forEach(c=>{per[BI[c.replace(/ \d+$/,"")]]++});
+  return `<div class="story" aria-label="Your progress through the 66 books"><div class="rib">${BOOKS.map(([b,n],i)=>
+   (i===39?'<span class="gap"></span>':'')+`<span class="bk" style="flex:${n}" title="${esc(b)}"><i style="height:${(per[i]/n*100).toFixed(1)}%"></i></span>`).join("")}</div>
+   <div class="ribl"><span>Genesis</span><span>Malachi · Matthew</span><span>Revelation</span></div></div>`}
+
+function catchUp(){const c=started()?curWeek():-1,miss=[];
+  for(let w=0;w<=c&&w<52;w++)WEEKS[w].days.forEach((d,i)=>{if(d.reflect)return;const dd=new Date(WEEKS[w].open.getTime()+i*DAY);if(dd<today()&&!S.done[w+"-"+i])miss.push([w,d])});
+  if(!miss.length)return"";
+  return `<div class="card"><h3>Readings to revisit</h3><p class="meta">Keep moving with the current week. Use Sunday or an extra session to make these up.</p>
+  <ul class="catch">${miss.slice(0,8).map(([w,d])=>`<li><span>${esc(d.r)}</span><a href="#week-${w+1}">Week ${w+1}</a></li>`).join("")}</ul>
+  ${miss.length>8?`<p class="meta">…and ${miss.length-8} more.</p>`:""}</div>`}
+
+function home(){const r=readSet().size,c=curWeek(),st=started();
+  const after=today()>WEEKS[51].open;
+  app.innerHTML=`<div class="hero"><img src="img/banner.jpg" alt="Bible Lit with Dr. David Eadie, a Victory University series"></div>
+  <h1 class="motto">Read it. <b>Understand it.</b> Live it.</h1>
+  <p>A 52-week journey through all 66 books of the Bible, with one Bible Lit episode each week.</p>
+  ${ribbon()}
+  <div class="stats"><div><div class="big">${Math.round(r/TOTAL*100)}%</div><div class="meta">of the Bible read · ${r} of ${TOTAL} chapters</div></div>
+  <div class="meta">${st?`This week: <b>Week ${c+1}, ${esc(WEEKS[c].title)}</b><br>${esc(WEEKS[c].read)}`:`Week 1 begins ${fmt(START)}`}</div></div>
+  <div class="row">${st?`<a class="btn" href="#week-${c+1}">Go to Week ${c+1}</a>`:`<a class="btn" href="#orientation">Start here</a>`}<a class="btn o" href="${esc(GUIDE)}" target="_blank" rel="noopener">Participant Guide (PDF)</a>${after?`<a class="btn g" href="#review">Year in review</a>`:''}${PREVIEW?'<button class="btn o" id="xp">Exit leader preview</button>':''}</div>
+  ${(r>0&&(!S.bk||Date.now()-S.bk>14*DAY))?`<div class="card"><h3>Protect your progress</h3><p class="meta">${S.bk?"It's been a while since your last backup.":"You haven't saved a backup yet."} Copy your backup code so nothing gets lost.</p><a class="btn o" href="#backup">Back up now</a></div>`:''}
+  ${catchUp()}
+  <h2>The 52 weeks</h2>
+  <ul class="weeks"><li><a href="#orientation"><span class="kick">START HERE · OPEN NOW</span><span class="t">Welcome to Bible Lit</span><span class="rd">Your weekly rhythm and how to read with understanding</span></a></li>
+  ${WEEKS.map((W,w)=>{const o=isOpen(w),k=weekDone(w),n=rdays(w).length;return `<li><a href="#week-${w+1}" class="${o?'':'lk'} ${st&&w===c?'cur':''}">
+   <span class="kick">WEEK ${w+1} · ${o?(k===n?'COMPLETE':'OPEN'):'OPENS '+fmt(W.open,{month:"short",day:"numeric"}).toUpperCase()}</span>
+   <span class="t">${esc(W.title)}</span><span class="rd">${esc(W.read)}</span><div class="bar"><b style="width:${k/n*100}%"></b></div></a></li>`}).join("")}</ul>`;
+  const x=document.getElementById("xp");if(x)x.onclick=()=>{PREVIEW=false;try{localStorage.removeItem("biblelit27-preview")}catch(e){}home()}}
+
+function field(id,label,val,ph){return `<div class="q"><label for="${id}">${esc(label)}</label><textarea id="${id}" placeholder="${esc(ph||"")}">${esc(val||"")}</textarea></div>`}
+function bindSave(sel,store,msg){app.querySelectorAll(sel).forEach(t=>{let tm;t.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{store(t);msg.textContent=save()?"Saved on this phone":"Couldn't save in this browser"},500)}})}
+
+function orientation(){app.innerHTML=`<p class="kick">START HERE · OPEN NOW</p><h1>Welcome to Bible Lit</h1>
+ <p class="tag">What if you learned to read the Bible well while reading it all?</p>
+ <p>In 2027, we will travel from Genesis to Revelation, paying attention to genre, historical setting, literary structure, theology, and the unfolding story of redemption.</p>
+ <p>The weekly episode gives you a map for the reading ahead. Your own reading supplies the detail. Bring your questions, notice what surprises you, and keep returning to the text.</p>
+ <div class="card"><h3>A word from Dr. Eadie</h3>${WELCOME.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+ <div class="card"><h3>Your Participant Guide</h3><p>Download or print the full guide: your reading schedule, weekly journal pages, and reading skills.</p><a class="btn g" href="${esc(GUIDE)}" target="_blank" rel="noopener">Open the Participant Guide (PDF)</a></div>
+ <div class="card"><h3>About me</h3>${field("me-name","Participant name",S.me.name)}${field("me-why","My reason for taking this journey",S.me.why)}<div class="saved" id="ms"></div></div>
+ <h2>Your weekly rhythm</h2><ol class="fw">
+ <li><b>Watch or listen.</b> Begin with the Bible Lit episode for that week, when available. Use it to orient your reading rather than replace it.</li>
+ <li><b>Read.</b> Follow the six daily portions on your weekly page. Sunday is for reflection and unfinished reading. Week 52 uses four reading days and a Friday reflection.</li>
+ <li><b>Notice and connect.</b> Record a literary observation, something you learn about God, and a connection to the larger biblical story.</li>
+ <li><b>Live and discuss.</b> Choose a concrete response and bring one honest question to your reading partner or group.</li></ol>
+ <div class="card"><h3>Before the first week</h3><p>Use January 1–3 to rest, recalibrate, and prepare yourself for the rigorous yet rewarding journey that Bible Lit will bring. Take these days to reset, get focused, and get ready. We're about to go deep.</p>
+ <p><b>Week 1 begins Monday, January 4. Week 52 ends Friday, December 31.</b></p></div>
+ <div class="card"><h3>Keep moving when you fall behind</h3><p>Resume with the current week. Your home screen lists any readings to revisit, so you can use reflection days or an extra reading session to return to them. Completing every assigned portion is how you finish the whole Bible; a missed week does not have to end your journey.</p></div>
+ <h2>How to read with understanding</h2>
+ <table class="skills"><tbody>
+ <tr><td>The Lit Check</td><td>What kind of writing am I reading? Identify narrative, law, poetry, wisdom, prophecy, Gospel, letter, or apocalyptic literature. A book may contain several genres.</td></tr>
+ <tr><td>The Context</td><td>Who is speaking, to whom, and in what situation? Read what comes before and after a passage. Distinguish what the text states from what you infer.</td></tr>
+ <tr><td>The Literary Features</td><td>Notice repetition, contrast, imagery, characters, conflict, structure, and the flow of an argument. Support observations with a passage reference.</td></tr>
+ <tr><td>The Theology</td><td>What does this reveal about God, humanity, sin, grace, covenant, kingdom, or faithful living? Read each claim within the whole passage.</td></tr>
+ <tr><td>The Christ Connection</td><td>How does this contribute to the story that culminates in Jesus Christ? Look for promises, covenants, themes, and connections the New Testament makes; avoid forcing every detail into a symbol of Jesus.</td></tr>
+ <tr><td>The Personal Application</td><td>In light of the passage's meaning, what should I believe, reconsider, or do? How should this truth shape my attitudes, relationships, and decisions? Is there a sin to confess, a command to obey, or a promise to trust? What specific step will I take this week to live what I have learned?</td></tr></tbody></table>
+ <div class="card"><h3>A few reading habits that help</h3><p>Read a complete paragraph or scene before drawing a conclusion. Proverbs often describe wise patterns rather than unconditional guarantees. Poetry uses imagery. Prophetic and apocalyptic symbols need literary and historical context. Compare related passages before applying an isolated verse.</p></div>
+ <div class="card"><h3>About this plan</h3><p>This plan covers the 66-book Protestant Bible. Readings follow a broad book-order journey, with Psalms 1–15 paired with Week 13; it is not a chronological reconstruction. Chapter numbers follow common English Bible editions. Daily portions are balanced by chapter count, not reading time. Long chapters, especially Psalm 119, may need extra time. Adjust the daily portions within a week while keeping the complete weekly assignment.</p>
+ <p class="meta">Your check-offs and journal save on this phone, in this browser. Use <a href="#backup">Back up &amp; move</a> to save a backup code now and then, and to bring your progress to a new phone or browser.</p></div>
+ <a class="btn" href="#home">See the 52 weeks</a>`;
+ bindSave("textarea",t=>{S.me[t.id==="me-name"?"name":"why"]=t.value},document.getElementById("ms"))}
+
+const ALLOW=new Set(["P","STRONG","EM","H3","UL","OL","LI","TABLE","THEAD","TBODY","TR","TH","TD","BLOCKQUOTE","BR"]);
+function safe(html){const src=new DOMParser().parseFromString("<div>"+html+"</div>","text/html").body.firstChild,out=document.createDocumentFragment();
+ const walk=(from,to)=>from.childNodes.forEach(nd=>{if(nd.nodeType===3)to.appendChild(document.createTextNode(nd.textContent));
+  else if(nd.nodeType===1){let el=to;if(ALLOW.has(nd.tagName)){el=document.createElement(nd.tagName);if(nd.tagName==="TABLE"){const w=document.createElement("div");w.className="tw";w.appendChild(el);to.appendChild(w)}else to.appendChild(el)}walk(nd,el)}});
+ walk(src,out);return out}
+async function loadNotes(n){const box=document.getElementById("notes");if(!box)return;
+ try{const r=await fetch("notes/w"+n+".json");if(!r.ok)throw 0;const N=await r.json();if(!document.getElementById("notes"))return;
+  const sub=document.getElementById("sub");if(sub&&N.sub)sub.textContent=N.sub;
+  box.textContent="";const intro=document.createElement("div");intro.className="intro";intro.appendChild(safe(N.intro));box.appendChild(intro);
+  N.sections.forEach(([h,b],i)=>{const d=document.createElement("details");if(i===0)d.open=true;const s=document.createElement("summary");s.textContent=h;d.appendChild(s);d.appendChild(safe(b));box.appendChild(d)})}
+ catch(e){box.textContent="Study notes couldn't load. Check your connection and reopen this week."}}
+function week(n){const w=n-1,W=WEEKS[w];if(!W)return home();
+ if(!isOpen(w)){app.innerHTML=`<div class="lock card"><p class="kick">WEEK ${n}</p><h1>${esc(W.title)}</h1><p>${esc(W.read)}</p>
+  <p>This week opens ${fmt(W.open)}.</p><a class="btn" href="#home">Back to all weeks</a></div>`;return}
+ const ep=EPISODES[n],R=S.r[n]||{},C=S.chk[n]||{},end=new Date(W.open.getTime()+(W.days.length-1)*DAY);
+ const all=rdays(w).every(([,i])=>S.done[w+"-"+i]);
+ app.innerHTML=`<p class="kick">WEEK ${n} · ${fmt(W.open,{month:"short",day:"numeric"}).toUpperCase()}–${(end.getMonth()===W.open.getMonth()?String(end.getDate()):fmt(end,{month:"short",day:"numeric"}).toUpperCase())}, 2027</p>
+ <h1>${esc(W.title)}</h1><p class="tag" id="sub" style="margin-bottom:10px"></p>
+ <p><b>Read</b> ${esc(W.read)}</p><p class="tag" style="font-size:18px"><b style="font-style:normal">Watch for</b> ${esc(W.watch)}</p>
+ <div class="card"><h3>Watch or listen</h3>${ep&&/^https:\/\//.test(ep)?`<p>Start with this week's Bible Lit episode. Use it to orient your reading, not replace it.</p><a class="btn g" href="${esc(ep)}" target="_blank" rel="noopener">Watch the Week ${n} episode</a>`:`<p class="meta">This week's episode link will appear here when it's posted.</p>`}</div>
+ <h2>Daily reading</h2><div class="card"><ul class="days">${W.days.map((d,i)=>{const k=w+"-"+i;
+   return `<li class="${S.done[k]?'done':''} ${d.reflect?'rf':''}"><label><input type="checkbox" data-k="${k}" ${S.done[k]?'checked':''}><span class="d">${esc(d.lab)}</span><span class="r">${esc(d.r)}</span></label></li>`}).join("")}</ul>
+ <div class="chk"><label><input type="checkbox" id="c-all" ${all?'checked':''} disabled> Weekly reading complete</label>
+ <label><input type="checkbox" data-c="ep" ${C.ep?'checked':''}> Episode watched or heard</label>
+ <label><input type="checkbox" data-c="ref" ${C.ref?'checked':''}> Reflection complete</label></div></div>
+ <h2>Study notes</h2><div class="card notes" id="notes"><p class="meta">Loading this week's study notes…</p></div>
+ <div class="card"><h3>Gather</h3><p><b>Victory U Tuesday Bible Study</b> meets on Zoom.</p><div class="row" style="margin-top:0"><a class="btn" href="${esc(ZOOM)}" target="_blank" rel="noopener">Join the Zoom meeting</a><a class="btn o" href="${esc(GROUP)}" target="_blank" rel="noopener">Discussion group</a></div></div>
+ <h2>Reflection</h2><div class="card">${PROMPTS.map(([k,l])=>field("r-"+k,l,R[k])).join("")}<div class="saved" id="rs"></div></div>
+ <div class="row">${n>1?`<a class="btn o" href="#week-${n-1}">← Week ${n-1}</a>`:''}${n<52?`<a class="btn" href="#week-${n+1}">Week ${n+1} →</a>`:`<a class="btn" href="#review">Year in review →</a>`}</div>`;
+ app.querySelectorAll("input[data-k]").forEach(c=>c.onchange=()=>{if(c.checked)S.done[c.dataset.k]=1;else delete S.done[c.dataset.k];save();
+   c.closest("li").classList.toggle("done",c.checked);document.getElementById("c-all").checked=rdays(w).every(([,i])=>S.done[w+"-"+i])});
+ app.querySelectorAll("input[data-c]").forEach(c=>c.onchange=()=>{S.chk[n]=Object.assign(S.chk[n]||{},{[c.dataset.c]:c.checked});save()});
+ loadNotes(n);
+ bindSave("textarea",t=>{S.r[n]=Object.assign(S.r[n]||{},{[t.id.slice(2)]:t.value})},document.getElementById("rs"))}
+
+function review(){if(!PREVIEW&&today()<WEEKS[51].open){app.innerHTML=`<div class="lock card"><p class="kick">YEAR IN REVIEW</p><h1>Looking Back on the Year</h1><p>This page opens with Week 52, on ${fmt(WEEKS[51].open)}.</p><a class="btn" href="#home">Back to all weeks</a></div>`;return}
+ const r=readSet().size,left=[];WEEKS.forEach((W,w)=>W.days.forEach((d,i)=>{if(!d.reflect&&!S.done[w+"-"+i])left.push(d.r)}));
+ app.innerHTML=`<p class="kick">YEAR IN REVIEW</p><h1>Looking Back on the Year</h1>
+ <p>You have followed the story from creation to new creation. Review your notes and identify how your understanding and habits have changed.</p>
+ ${ribbon()}<p class="meta">${r} of ${TOTAL} chapters read.${left.length?` Readings still to finish: ${esc(left.join("; "))}.`:" You've read the whole Bible."}</p>
+ <div class="card">${REVIEW.map(([k,l])=>field("v-"+k,l,S.rev[k])).join("")}${field("v-date","Completion date",S.rev.date)}<div class="saved" id="vs"></div></div>`;
+ bindSave("textarea",t=>{S.rev[t.id.slice(2)]=t.value},document.getElementById("vs"))}
+
+function backup(){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+ const last=S.bk?new Date(S.bk):null;
+ app.innerHTML=`<p class="kick">YOUR PROGRESS</p><h1>Back up &amp; move</h1>
+ <p>Your check-offs and journal are saved in this browser on this device only. A backup code holds all of it. Save one every couple of weeks, and use it to move to a new phone or browser.</p>
+ <div class="card"><h3>Why back up?</h3><p>Clearing your browser history or using private browsing erases saved progress. On iPhone, Safari can also clear it if you haven't opened the app in about a week. Adding the app to your home screen helps; a saved code makes sure nothing is lost.</p></div>
+ <div class="card"><h3>1. Copy your backup code</h3><p class="meta">${last?`Last copied ${fmt(last,{weekday:"long",month:"long",day:"numeric"})}.`:"You haven't copied a backup code yet."}</p><textarea id="c" readonly style="min-height:90px">${esc(code)}</textarea><div class="row"><button class="btn" id="cp">Copy backup code</button></div><div class="saved" id="cm"></div>
+ <p class="meta">Paste it somewhere safe, like your Notes app or an email to yourself.</p></div>
+ <div class="card"><h3>2. Restore on a new phone or browser</h3><p class="meta">Restoring replaces anything already saved here.</p><textarea id="p" style="min-height:90px" placeholder="Paste your backup code"></textarea><div class="row"><button class="btn g" id="rsb">Restore my progress</button></div><div class="saved" id="rm"></div></div>`;
+ const mark=()=>{S.bk=Date.now();save()};
+ document.getElementById("cp").onclick=async()=>{const m=document.getElementById("cm");try{await navigator.clipboard.writeText(code);mark();m.textContent="Copied. Now paste it somewhere safe."}catch(e){document.getElementById("c").select();mark();m.textContent="Select the code above and copy it."}};
+ document.getElementById("rsb").onclick=()=>{const m=document.getElementById("rm");try{const v=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("p").value.trim()))));
+  if(!v||typeof v.done!=="object")throw 0;S={done:v.done||{},r:v.r||{},chk:v.chk||{},me:v.me||{},rev:v.rev||{},bk:v.bk};m.textContent=save()?"Restored. Welcome back.":"Restored for now, but this browser won't keep it."}catch(e){m.textContent="That code didn't work. Check that you copied all of it."}}}
+
+function route(){const h=location.hash.slice(1)||"home";
+ if(h==="preview"){PREVIEW=true;try{localStorage.setItem("biblelit27-preview","1")}catch(e){}location.hash="home";return}
+ const m=h.match(/^week-(\d+)$/);
+ if(m)week(+m[1]);else if(h==="orientation")orientation();else if(h==="review")review();else if(h==="backup")backup();else home();
+ window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>

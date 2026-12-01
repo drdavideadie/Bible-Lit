@@ -93,6 +93,16 @@ a{color:var(--gold)}
 .notes table{border-collapse:collapse;width:100%;font-size:15px}.notes th,.notes td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 .notes th{font-family:Montserrat,sans-serif;font-size:13px;color:var(--gold)}.notes td p,.notes th p{margin:0}
 .intro p{margin-bottom:8px}
+.exq{border:0;margin:0;padding:16px 0;border-top:1px solid var(--line)}.exq legend{font:600 17px/1.45 "EB Garamond",Georgia,serif;padding:0;margin-bottom:8px}
+.exq label{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:10px;cursor:pointer;min-height:44px;font:16px/1.4 Montserrat,sans-serif}
+.exq label:hover{background:rgba(231,184,98,.08)}.exq input{width:20px;height:20px;margin-top:1px;accent-color:#d29f3c;flex:none}
+.exq .ok{background:rgba(70,170,95,.28);box-shadow:inset 0 0 0 1.5px rgba(70,170,95,.9)}.exq .no{background:rgba(210,70,60,.25);box-shadow:inset 0 0 0 1.5px rgba(210,70,60,.85)}.exq .ok span::after{content:"  ✓";font-weight:700}.exq .no span::after{content:"  ✗";font-weight:700}
+.exq .why{font:15px/1.5 "EB Garamond",Georgia,serif;margin:8px 0 0;padding:10px 12px;border-left:3px solid var(--goldb);background:var(--bg);border-radius:0 8px 8px 0}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.score .big{font-size:clamp(52px,12vw,80px)}
+input.name{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.exams{list-style:none;padding:0;margin:0}.exams li{border-top:1px solid var(--line)}.exams li:first-child{border:0}
+.exams a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;color:var(--ink);text-decoration:none;align-items:center;min-height:48px}
+.exams b{font:400 19px Anton,Impact,sans-serif;letter-spacing:.01em}.exams span{font:600 13px Montserrat,sans-serif;color:var(--gold);white-space:nowrap}
 footer{text-align:center;color:var(--soft);font:13px/1.6 Montserrat,sans-serif;padding:24px 16px 40px;border-top:1px solid var(--line)}footer img{height:64px;display:block;margin:0 auto 8px;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 62%,transparent 72%);mask:radial-gradient(circle,#000 62%,transparent 72%)}
 @media(max-width:600px){header{padding:10px 12px 4px}.brand img{height:50px}.brand .crest{height:48px}.nav{width:100%;margin:0 -6px}.nav a{font-size:13px;padding:10px 7px}.days .d{width:94px;font-size:12px}.skills td{display:block;width:auto!important;border:0;padding:2px 0}.skills tr{display:block;border-top:1px solid var(--line);padding:10px 0}}
 @media(prefers-reduced-motion:reduce){.rib .bk i{transition:none}}
@@ -114,6 +124,7 @@ const EPISODES = {                          // week number : unlisted YouTube li
 const GUIDE = "https://storage1.snappages.site/CSRHF8/assets/files/Bible-Lit-2027-Participant-Guide.pdf"; // Participant Guide PDF
 const ZOOM = "https://us06web.zoom.us/j/88382221586?pwd=7QtzGgAQHYOH8tJujPb1HS2RjoZgPK.1";   // Victory U Tuesday Bible Study
 const GROUP = "https://victorypoint.subspla.sh/link/groups/8bb166ad-d039-412e-9809-076d67e6663b"; // Victory U Bible Study discussion group
+const REPORT_URL = ""; // Google Apps Script web app URL that records exam scores (leave "" to turn off)
 /* ================================ */
 const START = new Date(2027,0,4);           // Week 1 opens Monday, Jan 4, 2027 (from the Participant Guide)
 const PLAN = /*DATA*/;                      // [title, readSummary, watchFor, [[dayLabel, reading], ...]] from the Participant Guide
@@ -165,6 +176,44 @@ function installCard(){if(STANDALONE)return"";
  <button class="btn g inst-btn" ${deferredPrompt?"":"hidden"}>Install Bible Lit</button>
  <p class="meta">Already using it in your browser? Copy a code in <a href="#backup">Back up &amp; move</a> first, then restore it in the app so your progress comes with you.</p></div>`}
 function bindInstall(){document.querySelectorAll(".inst-btn").forEach(b=>b.onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;b.hidden=true})}
+let EXAMS=null;
+async function loadExams(){if(EXAMS)return EXAMS;const r=await fetch("exams.json");if(!r.ok)throw 0;EXAMS=await r.json();return EXAMS}
+const EXAM_META=[["q1","Quarter 1 Exam",13],["q2","Quarter 2 Exam",26],["q3","Quarter 3 Exam",39],["q4","Quarter 4 Exam",52],["final","Final Exam",52]];
+const exOpen=id=>{const m=EXAM_META.find(x=>x[0]===id);return m&&isOpen(m[2]-1)};
+const exState=id=>{S.ex=S.ex||{};return S.ex[id]=S.ex[id]||{attempts:0}};
+function examsList(){return `<div class="card"><h3>Exams</h3><p class="meta">Each exam opens with its week. Your best score is saved here, and your score is sent to Victory U.</p><ul class="exams">${EXAM_META.map(([id,name,wk])=>{const s=(S.ex||{})[id],o=exOpen(id);
+ return `<li><a href="#exam-${id}"><b>${name}</b><span>${s&&s.best!=null?"Best "+s.best+"%":o?"Open":"Opens "+fmt(WEEKS[wk-1].open,{month:"short",day:"numeric"})}</span></a></li>`}).join("")}</ul></div>`}
+function examButtons(n){return EXAM_META.filter(m=>m[2]===n).map(([id,name])=>`<a class="btn g" href="#exam-${id}">Take the ${name}</a>`).join(" ")}
+async function exam(id){const m=EXAM_META.find(x=>x[0]===id);if(!m)return home();
+ if(!exOpen(id)){app.innerHTML=`<div class="lock card"><p class="kick">EXAM</p><h1>${esc(m[1])}</h1><p>This exam opens ${fmt(WEEKS[m[2]-1].open)}.</p><a class="btn" href="#home">Back to all weeks</a></div>`;return}
+ app.innerHTML=`<p class="meta">Loading exam…</p>`;let E;try{E=(await loadExams()).find(x=>x.id===id)}catch(e){}
+ if(location.hash!=="#exam-"+id)return;
+ if(!E){app.innerHTML=`<div class="card"><p>This exam couldn't load. Check your connection and try again.</p></div>`;return}
+ const st=exState(id),total=E.qs.length*E.pts;
+ app.innerHTML=`<p class="kick">EXAM · ${esc(E.covers)}</p><h1>${esc(E.title)}</h1>
+ <p class="meta">${E.qs.length} questions · ${total} points${st.best!=null?` · Your best: ${st.best}%`:""}. You'll see your score and an explanation for every question when you submit.</p>
+ <div id="res"></div>
+ <div class="card"><label class="q" for="exname" style="display:block"><b style="font:700 14px Montserrat,sans-serif">Your full name</b></label><input class="name" id="exname" autocomplete="name" value="${esc(S.me.name||"")}" placeholder="First and last name"></div>
+ <form id="exf" class="card">${E.qs.map(([q,o],i)=>`<fieldset class="exq" id="q${i}"><legend>${i+1}. ${esc(q)}</legend>${o.map((t,j)=>`<label><input type="radio" name="a${i}" value="${j}"><span>${esc(t)}</span></label>`).join("")}</fieldset>`).join("")}
+ <div class="row"><button class="btn g" type="submit">Submit my exam</button></div><p class="saved" id="exmsg"></p></form>`;
+ const f=document.getElementById("exf");
+ f.onsubmit=e=>{e.preventDefault();const name=document.getElementById("exname").value.trim(),msg=document.getElementById("exmsg");
+  if(!name){msg.textContent="Please enter your name at the top.";document.getElementById("exname").focus();return}
+  const ans=E.qs.map((_,i)=>{const c=f.querySelector(`input[name=a${i}]:checked`);return c?+c.value:-1});const miss=ans.indexOf(-1);
+  if(miss>=0){msg.textContent=`Question ${miss+1} still needs an answer (${ans.filter(a=>a<0).length} left).`;document.getElementById("q"+miss).scrollIntoView({behavior:"smooth",block:"center"});return}
+  S.me.name=name;let right=0;
+  E.qs.forEach(([q,o,a,why],i)=>{const fs=document.getElementById("q"+i),labs=fs.querySelectorAll("label");labs.forEach((l,j)=>{l.querySelector("input").disabled=true;if(j===a)l.classList.add("ok");else if(j===ans[i])l.classList.add("no")});
+   if(ans[i]===a)right++;const p=document.createElement("p");p.className="why";p.textContent=(ans[i]===a?"Correct. ":"Answer: "+o[a]+". ")+why;fs.appendChild(p)});
+  const pts=right*E.pts,pct=Math.round(right/E.qs.length*100);st.attempts++;st.last=pct;st.best=Math.max(st.best||0,pct);save();
+  f.querySelector("button").remove();msg.textContent="";
+  const res=document.getElementById("res");res.innerHTML=`<div class="card"><div class="score"><div class="big">${pct}%</div><div><b>${pts} of ${total} points</b><br><span class="meta">${right} of ${E.qs.length} correct · attempt ${st.attempts}</span></div></div><p class="meta" id="sendmsg"></p><div class="row"><a class="btn o" href="#exam-${id}" id="retake">Retake</a><a class="btn" href="#home">Home</a></div></div>`;
+  document.getElementById("retake").onclick=e=>{e.preventDefault();exam(id);scrollTo(0,0)};
+  res.scrollIntoView({behavior:"smooth"});
+  sendScore({name,exam:E.title,score:pts,total,percent:pct,correct:right,questions:E.qs.length,attempt:st.attempts,answers:ans.map(a=>"ABCD"[a]).join("")})};}
+async function sendScore(p){const m=document.getElementById("sendmsg");if(!REPORT_URL||!/^https:\/\//.test(REPORT_URL)){if(m)m.textContent="Your score is saved on this device.";return}
+ if(m)m.textContent="Sending your score to Victory U…";
+ try{await fetch(REPORT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});if(m)m.textContent="Your score was sent to Victory U."}
+ catch(e){if(m){m.textContent="Your score couldn't be sent. Check your connection, then ";const b=document.createElement("button");b.className="btn o";b.textContent="Send again";b.onclick=()=>sendScore(p);m.appendChild(b)}}}
 function home(){const r=readSet().size,c=curWeek(),st=started();
   const after=today()>WEEKS[51].open;
   app.innerHTML=`<div class="hero"><img src="img/banner.jpg" alt="Bible Lit with Dr. David Eadie, a Victory University series"></div>
@@ -177,6 +226,7 @@ function home(){const r=readSet().size,c=curWeek(),st=started();
   ${(r>0&&(!S.bk||Date.now()-S.bk>14*DAY))?`<div class="card"><h3>Protect your progress</h3><p class="meta">${S.bk?"It's been a while since your last backup.":"You haven't saved a backup yet."} Copy your backup code so nothing gets lost.</p><a class="btn o" href="#backup">Back up now</a></div>`:''}
   ${catchUp()}
   ${installCard()}
+  ${examsList()}
   <h2>The 52 weeks</h2>
   <ul class="weeks"><li><a href="#orientation"><span class="kick">START HERE · OPEN NOW</span><span class="t">Welcome to Bible Lit</span><span class="rd">Your weekly rhythm and how to read with understanding</span></a></li>
   ${WEEKS.map((W,w)=>{const o=isOpen(w),k=weekDone(w),n=rdays(w).length;return `<li><a href="#week-${w+1}" class="${o?'':'lk'} ${st&&w===c?'cur':''}">
@@ -244,6 +294,7 @@ function week(n){const w=n-1,W=WEEKS[w];if(!W)return home();
  <label><input type="checkbox" data-c="ref" ${C.ref?'checked':''}> Reflection complete</label></div></div>
  <h2>Study notes</h2><div class="card notes" id="notes"><p class="meta">Loading this week's study notes…</p></div>
  <div class="card"><h3>Gather</h3><p><b>Victory U Tuesday Bible Study</b> meets on Zoom.</p><div class="row" style="margin-top:0"><a class="btn" href="${esc(ZOOM)}" target="_blank" rel="noopener">Join the Zoom meeting</a><a class="btn o" href="${esc(GROUP)}" target="_blank" rel="noopener">Discussion group</a></div></div>
+ ${examButtons(n)?`<div class="card"><h3>Exam</h3><p class="meta">Test what you've learned this quarter. You'll get your score and explanations right away.</p><div class="row">${examButtons(n)}</div></div>`:""}
  <h2>Reflection</h2><div class="card">${PROMPTS.map(([k,l])=>field("r-"+k,l,R[k])).join("")}<div class="saved" id="rs"></div></div>
  <div class="row">${n>1?`<a class="btn o" href="#week-${n-1}">← Week ${n-1}</a>`:''}${n<52?`<a class="btn" href="#week-${n+1}">Week ${n+1} →</a>`:`<a class="btn" href="#review">Year in review →</a>`}</div>`;
  app.querySelectorAll("input[data-k]").forEach(c=>c.onchange=()=>{if(c.checked)S.done[c.dataset.k]=1;else delete S.done[c.dataset.k];save();
@@ -257,6 +308,7 @@ function review(){if(!PREVIEW&&today()<WEEKS[51].open){app.innerHTML=`<div class
  app.innerHTML=`<p class="kick">YEAR IN REVIEW</p><h1>Looking Back on the Year</h1>
  <p>You have followed the story from creation to new creation. Review your notes and identify how your understanding and habits have changed.</p>
  ${ribbon()}<p class="meta">${r} of ${TOTAL} chapters read.${left.length?` Readings still to finish: ${esc(left.join("; "))}.`:" You've read the whole Bible."}</p>
+ <div class="card"><h3>Final Exam</h3><p class="meta">50 questions from Genesis to Revelation.</p><a class="btn g" href="#exam-final">Take the Final Exam</a></div>
  <div class="card">${REVIEW.map(([k,l])=>field("v-"+k,l,S.rev[k])).join("")}${field("v-date","Completion date",S.rev.date)}<div class="saved" id="vs"></div></div>`;
  bindSave("textarea",t=>{S.rev[t.id.slice(2)]=t.value},document.getElementById("vs"))}
 
@@ -271,12 +323,13 @@ function backup(){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))
  const mark=()=>{S.bk=Date.now();save()};
  document.getElementById("cp").onclick=async()=>{const m=document.getElementById("cm");try{await navigator.clipboard.writeText(code);mark();m.textContent="Copied. Now paste it somewhere safe."}catch(e){document.getElementById("c").select();mark();m.textContent="Select the code above and copy it."}};
  document.getElementById("rsb").onclick=()=>{const m=document.getElementById("rm");try{const v=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("p").value.trim()))));
-  if(!v||typeof v.done!=="object")throw 0;S={done:v.done||{},r:v.r||{},chk:v.chk||{},me:v.me||{},rev:v.rev||{},bk:v.bk};m.textContent=save()?"Restored. Welcome back.":"Restored for now, but this browser won't keep it."}catch(e){m.textContent="That code didn't work. Check that you copied all of it."}}}
+  if(!v||typeof v.done!=="object")throw 0;S={done:v.done||{},r:v.r||{},chk:v.chk||{},me:v.me||{},rev:v.rev||{},bk:v.bk,ex:v.ex||{}};m.textContent=save()?"Restored. Welcome back.":"Restored for now, but this browser won't keep it."}catch(e){m.textContent="That code didn't work. Check that you copied all of it."}}}
 
 function route(){const h=location.hash.slice(1)||"home";
  if(h==="preview"){PREVIEW=true;try{localStorage.setItem("biblelit27-preview","1")}catch(e){}location.hash="home";return}
  const m=h.match(/^week-(\d+)$/);
- if(m)week(+m[1]);else if(h==="orientation")orientation();else if(h==="review")review();else if(h==="backup")backup();else home();
+ const xm=h.match(/^exam-(q[1-4]|final)$/);
+ if(xm)exam(xm[1]);else if(m)week(+m[1]);else if(h==="orientation")orientation();else if(h==="review")review();else if(h==="backup")backup();else home();
  window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}

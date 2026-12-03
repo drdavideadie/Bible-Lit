@@ -111,7 +111,7 @@ footer{text-align:center;color:var(--soft);font:13px/1.6 Montserrat,sans-serif;p
 <body>
 <header>
   <a class="brand" href="#home" aria-label="Bible Lit 2027 home"><img src="img/biblelit.png" alt="Bible Lit"><span class="sep"></span><img class="crest" src="img/crest.png" alt="Victory University"></a>
-  <nav class="nav"><a href="#home">Home</a><a href="#orientation">Start here</a><a href="#review">Year in review</a><a href="https://storage1.snappages.site/CSRHF8/assets/files/Bible-Lit-2027-Participant-Guide.pdf" target="_blank" rel="noopener">Guide (PDF)</a><a href="#backup">Back up &amp; move</a></nav>
+  <nav class="nav"><a href="#home">Home</a><a href="#orientation">Start here</a><a href="#review">Year in review</a><a href="https://storage1.snappages.site/CSRHF8/assets/files/Bible-Lit-2027-Participant-Guide.pdf" target="_blank" rel="noopener">Guide (PDF)</a><a href="https://storage1.snappages.site/CSRHF8/assets/files/Bible-Lit-Kids-Big-Story-Guide.pdf" target="_blank" rel="noopener">Kids Guide</a><a href="#backup">Back up &amp; move</a></nav>
 </header>
 <main id="app"></main>
 <footer><img src="img/crest.png" alt="">Victory University · Victory Point · Springfield, MA<br>Read it. Understand it. Live it.
@@ -124,6 +124,7 @@ const EPISODES = {                          // week number : unlisted YouTube li
   // 1: "https://youtu.be/XXXXXXXXXXX",
 };
 const GUIDE = "https://storage1.snappages.site/CSRHF8/assets/files/Bible-Lit-2027-Participant-Guide.pdf"; // Participant Guide PDF
+const KIDS = "https://storage1.snappages.site/CSRHF8/assets/files/Bible-Lit-Kids-Big-Story-Guide.pdf"; // Bible Lit Kids Big Story Guide PDF
 const ZOOM = "https://us06web.zoom.us/j/88382221586?pwd=7QtzGgAQHYOH8tJujPb1HS2RjoZgPK.1";   // Victory U Tuesday Bible Study
 const GROUP = "https://victorypoint.subspla.sh/link/groups/8bb166ad-d039-412e-9809-076d67e6663b"; // Victory U Bible Study discussion group
 const REPORT_URL = "https://script.google.com/macros/s/AKfycbwPdA75hXPAmXmWH5ZePuC3TjyT5BpFuAK3TjZnzae_w6aO2jur3kPpwFMwtGGwjKQA/exec"; // Google Apps Script web app URL that records exam scores (leave "" to turn off)
@@ -273,7 +274,7 @@ function home(){const r=readSet().size,c=curWeek(),st=started();
   ${ribbon()}
   <div class="stats"><div><div class="big">${Math.round(r/TOTAL*100)}%</div><div class="meta">of the Bible read · ${r} of ${TOTAL} chapters</div></div>
   <div class="meta">${st?`This week: <b>Week ${c+1}, ${esc(WEEKS[c].title)}</b><br>${esc(WEEKS[c].read)}`:`Week 1 begins ${fmt(START)}`}</div></div>
-  <div class="row">${st?`<a class="btn" href="#week-${c+1}">Go to Week ${c+1}</a>`:`<a class="btn" href="#orientation">Start here</a>`}<a class="btn o" href="${esc(GUIDE)}" target="_blank" rel="noopener">Participant Guide (PDF)</a>${after?`<a class="btn g" href="#review">Year in review</a>`:''}${PREVIEW?'<button class="btn o" id="xp">Exit leader preview</button>':''}</div>
+  <div class="row">${st?`<a class="btn" href="#week-${c+1}">Go to Week ${c+1}</a>`:`<a class="btn" href="#orientation">Start here</a>`}<a class="btn o" href="${esc(GUIDE)}" target="_blank" rel="noopener">Participant Guide (PDF)</a><a class="btn o" href="${esc(KIDS)}" target="_blank" rel="noopener">Kids Big Story Guide (PDF)</a>${after?`<a class="btn g" href="#review">Year in review</a>`:''}${PREVIEW?'<button class="btn o" id="xp">Exit leader preview</button>':''}</div>
   ${(r>0&&(!S.bk||Date.now()-S.bk>14*DAY))?`<div class="card"><h3>Protect your progress</h3><p class="meta">${S.bk?"It's been a while since your last backup.":"You haven't saved a backup yet."} Copy your backup code so nothing gets lost.</p><a class="btn o" href="#backup">Back up now</a></div>`:''}
   ${st&&examButtons(c+1)?`<div class="card" style="border:2px solid var(--goldb)"><p class="kick">DUE THIS WEEK</p><h3>${c+1===PAPER_WEEK?"Quarter 4 Exam, Final Exam and Final Reflection Paper":"Quarter "+((c+1)/13)+" Exam"}</h3><div class="row">${examButtons(c+1)}</div></div>`:""}
   ${catchUp()}
@@ -296,6 +297,7 @@ function orientation(){app.innerHTML=`<p class="kick">START HERE · OPEN NOW</p>
  <div class="card"><h3>A word from Dr. Eadie</h3>${WELCOME.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
  ${installCard()}
  <div class="card"><h3>Your Participant Guide</h3><p>Download or print the full guide: your reading schedule, weekly journal pages, and reading skills.</p><a class="btn g" href="${esc(GUIDE)}" target="_blank" rel="noopener">Open the Participant Guide (PDF)</a></div>
+ <div class="card"><h3>Bible Lit Kids: Big Story Guide</h3><p>Bring the whole family along. Seven adventures through the Bible's big story, from Creation to the Church, for children in grades K–5 with a grown-up guiding each session.</p><a class="btn g" href="${esc(KIDS)}" target="_blank" rel="noopener">Open the Kids Big Story Guide (PDF)</a></div>
  <div class="card"><h3>About me</h3>${field("me-name","Participant name",S.me.name)}${field("me-why","My reason for taking this journey",S.me.why)}<div class="saved" id="ms"></div></div>
  <h2>Your weekly rhythm</h2><ol class="fw">
  <li><b>Watch or listen.</b> Begin with the Bible Lit episode for that week, when available. Use it to orient your reading rather than replace it.</li>

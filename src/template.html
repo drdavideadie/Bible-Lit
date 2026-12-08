@@ -135,9 +135,11 @@ const PLAN = /*DATA*/;                      // [title, readSummary, watchFor, [[
 const BOOKS=[["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],["Ecclesiastes",12],["Song of Songs",8],["Isaiah",66],["Jeremiah",52],["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],["Habakkuk",3],["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],["Romans",16],["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],["Philippians",4],["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],["Jude",1],["Revelation",22]];
 const BI={};BOOKS.forEach(([b],i)=>BI[b]=i);
 const TOTAL=1189,DAY=864e5;
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n); // calendar days, safe across daylight saving changes
+const daysSince=(a,b)=>Math.round((a-b)/DAY);
 const chaps=r=>r.split(";").flatMap(p=>{p=p.trim();const m=p.match(/^(.+?) (\d+)(?:–(\d+))?$/);
   if(m&&m[1] in BI){const o=[];for(let c=+m[2];c<=+(m[3]||m[2]);c++)o.push(m[1]+" "+c);return o}return p in BI?[p+" 1"]:[]});
-const WEEKS=PLAN.map(([title,read,watch,days],w)=>({title,read,watch,open:new Date(START.getTime()+w*7*DAY),
+const WEEKS=PLAN.map(([title,read,watch,days],w)=>({title,read,watch,open:addDays(START,w*7),
   days:days.map(([lab,r])=>({lab,r,reflect:/^Reflect/.test(r),ch:chaps(r)}))}));
 const fmt=(d,o)=>d.toLocaleDateString("en-US",o||{weekday:"long",month:"long",day:"numeric",year:"numeric"});
 const WELCOME=["Welcome to Bible Lit! I’m Dr. David Eadie, and I’m excited to walk through the Bible with you in 2027.", "Our goal is to read all 66 books of the Bible over 52 weeks, and grow in our understanding along the way. We’ll explore the people, places, and circumstances behind each book, pay attention to its literary features, and discover how it contributes to the larger story of Scripture centered on Jesus Christ.", "The name Bible Lit captures four parts of our journey: biblical literacy, understanding what the Bible says; biblical literature, recognizing how it communicates; being lit, bringing enthusiasm and commitment to studying and living God’s Word; and light, because God’s Word illuminates our path.", "Psalm 119:105 says, “Your word is a lamp to my feet and a light to my path.” As we study Scripture, we’re learning to walk in the light it provides—allowing God’s Word to shape our thinking, guide our decisions, and direct our steps.", "Your Participant Guide will help you stay connected to that journey. Inside, you’ll find weekly assignments, daily reading portions, checkboxes to track your progress, and space to record observations, questions, and responses to the weekly teaching.", "Each week, we’ll consider what the text reveals about God, how it connects to Christ and the broader biblical story, and what it calls us to believe or do. Bring your questions. Some passages will be familiar; others may challenge you or require a closer look. That’s part of learning.", "If you fall behind, keep going. Use the catch-up time, return to the schedule, and stay engaged. Let the guide help you build a steady habit without turning every missed checkbox into a reason to quit.", "Use January 1 through 3 to rest, recalibrate, and prepare. Our first reading week begins Monday, January 4, 2027.", "Have your Bible ready, keep your Participant Guide nearby, and come with a willingness to learn. By the end of the year, my hope is that you’ll understand Scripture more clearly, recognize connections you’ve never noticed, and grow in your faith and obedience to Christ.", "Welcome to Bible Lit.", "Read it. Understand it. Live it."];
@@ -166,7 +168,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
 const isOpen=w=>PREVIEW||today()>=WEEKS[w].open;
 const started=()=>today()>=START;
-const curWeek=()=>Math.max(0,Math.min(51,Math.floor((today()-START)/DAY/7)));
+const curWeek=()=>Math.max(0,Math.min(51,Math.floor(daysSince(today(),START)/7)));
 const rdays=w=>WEEKS[w].days.map((d,i)=>[d,i]).filter(([d])=>!d.reflect);
 const weekDone=w=>rdays(w).filter(([,i])=>S.done[w+"-"+i]).length;
 const readSet=()=>{const r=new Set();WEEKS.forEach((W,w)=>W.days.forEach((d,i)=>{if(S.done[w+"-"+i])d.ch.forEach(c=>r.add(c))}));return r};
@@ -178,7 +180,7 @@ function ribbon(){const r=readSet(),per=BOOKS.map(()=>0);r.forEach(c=>{per[BI[c.
    <div class="ribl"><span>Genesis</span><span>Malachi · Matthew</span><span>Revelation</span></div></div>`}
 
 function catchUp(){const c=started()?curWeek():-1,miss=[];
-  for(let w=0;w<=c&&w<52;w++)WEEKS[w].days.forEach((d,i)=>{if(d.reflect)return;const dd=new Date(WEEKS[w].open.getTime()+i*DAY);if(dd<today()&&!S.done[w+"-"+i])miss.push([w,d])});
+  for(let w=0;w<=c&&w<52;w++)WEEKS[w].days.forEach((d,i)=>{if(d.reflect)return;const dd=addDays(WEEKS[w].open,i);if(dd<today()&&!S.done[w+"-"+i])miss.push([w,d])});
   if(!miss.length)return"";
   return `<div class="card"><h3>Readings to revisit</h3><p class="meta">Keep moving with the current week. Use Sunday or an extra session to make these up.</p>
   <ul class="catch">${miss.slice(0,8).map(([w,d])=>`<li><span>${esc(d.r)}</span><a href="#week-${w+1}">Week ${w+1}</a></li>`).join("")}</ul>
@@ -351,7 +353,7 @@ async function loadNotes(n){const box=document.getElementById("notes");if(!box)r
 function week(n){const w=n-1,W=WEEKS[w];if(!W)return home();
  if(!isOpen(w)){app.innerHTML=`<div class="lock card"><p class="kick">WEEK ${n}</p><h1>${esc(W.title)}</h1><p>${esc(W.read)}</p>
   <p>This week opens ${fmt(W.open)}.</p><a class="btn" href="#home">Back to all weeks</a></div>`;return}
- const ep=EPISODES[n],R=S.r[n]||{},C=S.chk[n]||{},end=new Date(W.open.getTime()+(W.days.length-1)*DAY);
+ const ep=EPISODES[n],R=S.r[n]||{},C=S.chk[n]||{},end=addDays(W.open,W.days.length-1);
  const all=rdays(w).every(([,i])=>S.done[w+"-"+i]);
  app.innerHTML=`<p class="kick">WEEK ${n} · ${fmt(W.open,{month:"short",day:"numeric"}).toUpperCase()}–${(end.getMonth()===W.open.getMonth()?String(end.getDate()):fmt(end,{month:"short",day:"numeric"}).toUpperCase())}, 2027</p>
  <h1>${esc(W.title)}</h1><p class="tag" id="sub" style="margin-bottom:10px"></p>

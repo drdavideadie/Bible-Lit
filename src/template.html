@@ -20,6 +20,7 @@
    PICTURE: the Bible Lit / Victory University banner as the home hero, then "The Story Line" ribbon filling with gold.
    COLOUR and TYPE: midnight navy #0B1630 + black, brand gold #E7B862, white; Anton display (BIBLE LIT), Montserrat labels, EB Garamond reading text.
    LAYOUT: navy masthead with both logos; single reading column; light theme keeps navy masthead and gold accents on white. */
+@font-face{font-family:"UnifrakturMaguntia";src:url(fonts/UnifrakturMaguntia.woff2) format("woff2");font-display:swap}@font-face{font-family:"Great Vibes";src:url(fonts/GreatVibes.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f5f8,#060b17);--panel:light-dark(#ffffff,#0d1933);--ink:light-dark(#0b1630,#f3f1ea);
 --soft:light-dark(#4c5872,#a9b3c9);--navy:#0b1630;--gold:light-dark(#9a6c12,#e7b862);--goldb:#e7b862;
@@ -454,48 +455,55 @@ function certificate(){const ok=certReady();
   catch(e){m.textContent="The PDF couldn't be made right now. Use Download image instead, or try again with a connection."}}}
 function loadJsPDF(){if(window.jspdf)return Promise.resolve();return new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 const imgCache={};function loadImg(src){if(imgCache[src])return imgCache[src];return imgCache[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+const NUMW=["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+const ORD={one:"first",two:"second",three:"third",five:"fifth",eight:"eighth",nine:"ninth",twelve:"twelfth",twenty:"twentieth",thirty:"thirtieth"};
+const numWords=n=>n<20?NUMW[n]:TENS[Math.floor(n/10)]+(n%10?"-"+NUMW[n%10]:"");
+const ordinal=n=>{const w=numWords(n),parts=w.split("-"),last=parts.pop();return [...parts,ORD[last]||last+"th"].join("-")};
+const yearWords=y=>"two thousand"+(y%100?" "+numWords(y%100):"");
 async function drawCert(cv,name,date,id){
- try{if(!document.getElementById("gvfont")){const l=document.createElement("link");l.id="gvfont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap";document.head.appendChild(l)}
-  await Promise.race([Promise.all(['130px Anton','italic 120px "EB Garamond"','600 40px Montserrat','100px "Great Vibes"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ try{await Promise.race([Promise.all(['130px Anton','120px "UnifrakturMaguntia"','italic 120px "EB Garamond"','600 40px Montserrat','100px "Great Vibes"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3000))])}catch(e){}
  const [crest,logo,sig]=await Promise.all([loadImg("img/crest.png"),loadImg("img/biblelit.png"),loadImg("img/signature.png")]);
- const x=cv.getContext("2d"),W=cv.width,H=cv.height,NAVY="#0b1630",GOLD="#b8862b",GOLDL="#e7b862",INK="#1b2233";
+ const x=cv.getContext("2d"),W=cv.width,H=cv.height,NAVY="#0b1630",GOLD="#b8862b",GOLDL="#e7b862",INK="#1b2233",SOFT="#4c5872";
+ x.textAlign="center";x.textBaseline="alphabetic";
  x.fillStyle="#fbf7ee";x.fillRect(0,0,W,H);
  x.fillStyle=NAVY;x.fillRect(0,0,W,60);x.fillRect(0,H-60,W,60);x.fillRect(0,0,60,H);x.fillRect(W-60,0,60,H);
  x.strokeStyle=GOLD;x.lineWidth=6;x.strokeRect(95,95,W-190,H-190);x.lineWidth=2;x.strokeRect(115,115,W-230,H-230);
  [[95,95],[W-95,95],[95,H-95],[W-95,H-95]].forEach(([a,b])=>{x.fillStyle=GOLD;x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillRect(-16,-16,32,32);x.restore()});
- x.textAlign="center";x.textBaseline="alphabetic";
- {const cx=W/2,cy=278,R=148;x.save();
+ const sp=(t,px)=>{x.letterSpacing=px+"px"};
+ // institution
+ x.fillStyle=NAVY;x.font='150px "UnifrakturMaguntia", "EB Garamond", Georgia, serif';x.fillText("Victory University",W/2,300);
+ x.fillStyle=GOLD;x.font='600 26px Montserrat, sans-serif';sp(x,6);x.fillText("A MINISTRY OF VICTORY POINT  ·  SPRINGFIELD, MASSACHUSETTS",W/2,365);sp(x,0);
+ x.fillStyle=GOLD;x.fillRect(W/2-180,398,360,3);
+ x.fillStyle=INK;x.font='italic 52px "EB Garamond", Georgia, serif';x.fillText("Be it known that",W/2,480);
+ let fs=140;x.font=`600 ${fs}px "EB Garamond", Georgia, serif`;while(x.measureText(name).width>W-560&&fs>70){fs-=6;x.font=`600 ${fs}px "EB Garamond", Georgia, serif`}
+ x.fillStyle=NAVY;x.fillText(name,W/2,620);x.fillStyle=GOLD;x.fillRect(W/2-620,648,1240,3);
+ x.fillStyle=INK;x.font='44px "EB Garamond", Georgia, serif';
+ ["having faithfully completed the prescribed course of study, reading the whole of Holy Scripture","from Genesis to Revelation, and having satisfied all requirements of examination","and written reflection, is hereby awarded this"].forEach((t,i)=>x.fillText(t,W/2,725+i*58));
+ x.fillStyle=NAVY;x.font='128px "Great Vibes", "EB Garamond", cursive';x.fillText("Certificate of Completion",W/2,990);
+ x.fillStyle=GOLD;x.font='700 38px Montserrat, sans-serif';sp(x,10);x.fillText("IN BIBLE LIT 2027",W/2,1085);sp(x,0);
+ x.fillStyle=INK;x.font='italic 40px "EB Garamond", Georgia, serif';
+ const mon=date.toLocaleDateString("en-US",{month:"long"});
+ x.fillText(`Given at Springfield, Massachusetts, this ${ordinal(date.getDate())} day of ${mon},`,W/2,1158);
+ x.fillText(`in the year of our Lord ${yearWords(date.getFullYear())}.`,W/2,1206);
+ // bottom row: Bible Lit seal (left) · crest (center) · signature (right)
+ const by=1462;
+ {const cx=560,cy=1378,R=140;x.save();
   x.fillStyle=GOLD;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
   x.fillStyle=NAVY;x.beginPath();x.arc(cx,cy,R-7,0,7);x.fill();
-  x.strokeStyle=GOLDL;x.lineWidth=2;x.beginPath();x.arc(cx,cy,R-16,0,7);x.stroke();
-  x.beginPath();x.arc(cx,cy,R-58,0,7);x.stroke();
-  x.fillStyle=GOLDL;x.font='700 23px Montserrat, sans-serif';x.textBaseline="middle";
-  const ring=(txt,start,dir)=>{const r=R-37;let ang=start;const sp=1.5/r;
-   const tw=[...txt].reduce((t,c)=>t+x.measureText(c).width/r+sp,0);ang=start-dir*tw/2;
-   for(const c of txt){const cw=x.measureText(c).width/r;ang+=dir*(cw/2);x.save();x.translate(cx+r*Math.cos(ang),cy+r*Math.sin(ang));x.rotate(ang+dir*Math.PI/2);x.fillText(c,0,0);x.restore();ang+=dir*(cw/2+sp)}};
-  ring("BIBLE LIT · 2027",-Math.PI/2,1);ring("VICTORY UNIVERSITY",Math.PI/2,-1);
-  [Math.PI,0].forEach(t=>{x.save();x.translate(cx+(R-37)*Math.cos(t),cy+(R-37)*Math.sin(t));x.font='22px serif';x.fillText("★",0,0);x.restore()});
-  x.textBaseline="alphabetic";
-  if(logo){const w=136,h=w*logo.height/logo.width;x.drawImage(logo,cx-w/2,cy-h/2+2,w,h)}
-  x.restore()}
- x.fillStyle=NAVY;x.font='132px Anton, Impact, sans-serif';x.fillText("CERTIFICATE OF COMPLETION",W/2,560);
- x.fillStyle=GOLD;x.fillRect(W/2-260,600,520,5);
- x.fillStyle=INK;x.font='italic 58px "EB Garamond", Georgia, serif';x.fillText("This certifies that",W/2,710);
- let fs=150;x.font=`600 ${fs}px "EB Garamond", Georgia, serif`;while(x.measureText(name).width>W-520&&fs>70){fs-=6;x.font=`600 ${fs}px "EB Garamond", Georgia, serif`}
- x.fillStyle=NAVY;x.fillText(name,W/2,880);x.fillStyle=GOLD;x.fillRect(W/2-620,910,1240,3);
- x.fillStyle=INK;x.font='50px "EB Garamond", Georgia, serif';
- ["has completed Bible Lit 2027, a 52-week journey through all 66 books of the Bible,","reading all 1,189 chapters, completing four quarterly exams and the final exam,","and submitting a final reflection paper."].forEach((t,i)=>x.fillText(t,W/2,1010+i*66));
- x.fillStyle=GOLD;x.font='700 34px Montserrat, sans-serif';x.fillText("READ IT.  UNDERSTAND IT.  LIVE IT.",W/2,1215);
- const by=1420;x.strokeStyle=INK;x.lineWidth=2;
- x.beginPath();x.moveTo(300,by);x.lineTo(860,by);x.moveTo(W-860,by);x.lineTo(W-300,by);x.stroke();
- if(sig){let w=580,h=w*sig.height/sig.width;if(h>200){h=200;w=h*sig.width/sig.height}x.drawImage(sig,580-w/2,by-h+8,w,h)}
- else{x.fillStyle=NAVY;x.font='92px "Great Vibes", "Brush Script MT", cursive';x.fillText("David Eadie, Sr.",580,by-24)}
- x.fillStyle=INK;x.font='600 32px Montserrat, sans-serif';x.fillText("Dr. David Eadie, Sr.",580,by+52);
- x.font='500 26px Montserrat, sans-serif';x.fillStyle="#4c5872";x.fillText("Victory University · Victory Point",580,by+92);
- x.fillStyle=NAVY;x.font='54px "EB Garamond", Georgia, serif';x.fillText(date.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}),W-580,by-24);
- x.fillStyle=INK;x.font='600 32px Montserrat, sans-serif';x.fillText("Date",W-580,by+52);
- if(crest){const h=250,w=crest.width/crest.height*h;x.drawImage(crest,W/2-w/2,by-160,w,h)}
- x.fillStyle="#6b7489";x.font='500 24px Montserrat, sans-serif';x.fillText("Certificate ID "+id+"  ·  Victory University · Springfield, MA",W/2,H-138)}
+  x.strokeStyle=GOLDL;x.lineWidth=2;x.beginPath();x.arc(cx,cy,R-15,0,7);x.stroke();x.beginPath();x.arc(cx,cy,R-55,0,7);x.stroke();
+  x.fillStyle=GOLDL;x.font='700 22px Montserrat, sans-serif';x.textBaseline="middle";
+  const ring=(txt,start,dir)=>{const r=R-35,g=1.5/r;const tw=[...txt].reduce((t,c)=>t+x.measureText(c).width/r+g,0);let ang=start-dir*tw/2;
+   for(const c of txt){const cw=x.measureText(c).width/r;ang+=dir*(cw/2);x.save();x.translate(cx+r*Math.cos(ang),cy+r*Math.sin(ang));x.rotate(ang+dir*Math.PI/2);x.fillText(c,0,0);x.restore();ang+=dir*(cw/2+g)}};
+  ring("BIBLE LIT · 2027",-Math.PI/2,1);x.font='700 19px Montserrat, sans-serif';ring("READ · UNDERSTAND · LIVE",Math.PI/2,-1);
+  x.textBaseline="alphabetic";if(logo){const w=128,h=w*logo.height/logo.width;x.drawImage(logo,cx-w/2,cy-h/2+2,w,h)}x.restore()}
+ if(crest){const h=290,w=crest.width/crest.height*h;x.drawImage(crest,W/2-w/2,1232,w,h)}
+ x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.moveTo(W-880,by);x.lineTo(W-320,by);x.stroke();
+ const sx=W-600;
+ if(sig){let w=580,h=w*sig.height/sig.width;if(h>200){h=200;w=h*sig.width/sig.height}x.drawImage(sig,sx-w/2,by-h+8,w,h)}
+ else{x.fillStyle=NAVY;x.font='92px "Great Vibes", cursive';x.fillText("David Eadie, Sr.",sx,by-24)}
+ x.fillStyle=INK;x.font='600 32px Montserrat, sans-serif';x.fillText("Dr. David Eadie, Sr.",sx,by+50);
+ x.font='500 25px Montserrat, sans-serif';x.fillStyle=SOFT;x.fillText("Lead Pastor, Victory Point",sx,by+88);
+ x.fillStyle="#6b7489";x.font='500 24px Montserrat, sans-serif';x.fillText("Certificate ID "+id,W/2,H-140)}
 
 function resources(){
  const g=(t,d,u)=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${t}</b><span>${d}</span><i>Open PDF →</i></a></li>`;

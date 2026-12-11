@@ -110,6 +110,7 @@ input.name{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px 
 .exams{list-style:none;padding:0;margin:0}.exams li{border-top:1px solid var(--line)}.exams li:first-child{border:0}
 .exams a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;color:var(--ink);text-decoration:none;align-items:center;min-height:48px}
 .exams b{font:400 19px Anton,Impact,sans-serif;letter-spacing:.01em}.exams span{font:600 13px Montserrat,sans-serif;color:var(--gold);white-space:nowrap}
+.books{margin:0;padding-left:22px}.books li{padding:8px 0;border-top:1px solid var(--line)}.books li:first-child{border:0}.books li::marker{color:var(--gold);font-weight:700}.books cite{font:600 17px "EB Garamond",Georgia,serif;font-style:italic;color:var(--ink)}.books span{display:block;font:500 13px Montserrat,sans-serif;color:var(--gold);margin-top:2px}
 .exams.gd a{flex-direction:column;align-items:flex-start;gap:2px}.exams.gd span{white-space:normal;color:var(--muted,#5b6475);font-weight:500}.exams.gd i{font:600 13px Montserrat,sans-serif;color:var(--gold);font-style:normal}
 footer{text-align:center;color:var(--soft);font:13px/1.6 Montserrat,sans-serif;padding:24px 16px 40px;border-top:1px solid var(--line)}footer .copy{margin:12px auto 0;max-width:560px;font-weight:600}footer .small{font-weight:400;font-size:11px;line-height:1.5;margin-top:6px;opacity:.85}footer img{height:72px;width:auto;display:block;margin:0 auto 8px}
 @media(max-width:600px){header{padding:10px 12px 4px}.brand img{height:50px}.brand .crest{height:46px}.nav{left:12px;right:12px;min-width:0}.days .d{width:94px;font-size:12px}.skills td{display:block;width:auto!important;border:0;padding:2px 0}.skills tr{display:block;border-top:1px solid var(--line);padding:10px 0}}
@@ -418,6 +419,12 @@ function resources(){
  ${g("Kids Big Story Guide","Big Story adventures for kids and families",KIDS)}
  ${g("Appointed Companion Guide","For youth and young adults, same weekly readings",APPOINTED)}
  </ul></div>
+ <div class="card"><h3>Recommended reading</h3><p class="meta">Optional books for going deeper this year.</p><ol class="books">
+ <li><cite>How to Read the Bible as Literature</cite><span>Leland Ryken</span></li>
+ <li><cite>On the Reliability of the Old Testament</cite><span>K. A. Kitchen</span></li>
+ <li><cite>Telling God&rsquo;s Story: The Biblical Narrative from Beginning to End</cite>, 3rd ed.<span>Preben Vang and Terry G. Carter</span></li>
+ <li><cite>The Historical Reliability of the New Testament: Countering the Challenges to Evangelical Christian Beliefs</cite><span>Craig L. Blomberg</span></li>
+ </ol></div>
  ${examsList()}
  ${installCard()}
  <div class="row"><a class="btn o" href="#home">Back to home</a></div>`;bindInstall()}

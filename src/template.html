@@ -110,6 +110,7 @@ input.name{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px 
 .exams{list-style:none;padding:0;margin:0}.exams li{border-top:1px solid var(--line)}.exams li:first-child{border:0}
 .exams a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;color:var(--ink);text-decoration:none;align-items:center;min-height:48px}
 .exams b{font:400 19px Anton,Impact,sans-serif;letter-spacing:.01em}.exams span{font:600 13px Montserrat,sans-serif;color:var(--gold);white-space:nowrap}
+.exams.gd a{flex-direction:column;align-items:flex-start;gap:2px}.exams.gd span{white-space:normal;color:var(--muted,#5b6475);font-weight:500}.exams.gd i{font:600 13px Montserrat,sans-serif;color:var(--gold);font-style:normal}
 footer{text-align:center;color:var(--soft);font:13px/1.6 Montserrat,sans-serif;padding:24px 16px 40px;border-top:1px solid var(--line)}footer .copy{margin:12px auto 0;max-width:560px;font-weight:600}footer .small{font-weight:400;font-size:11px;line-height:1.5;margin-top:6px;opacity:.85}footer img{height:72px;width:auto;display:block;margin:0 auto 8px}
 @media(max-width:600px){header{padding:10px 12px 4px}.brand img{height:50px}.brand .crest{height:46px}.nav{left:12px;right:12px;min-width:0}.days .d{width:94px;font-size:12px}.skills td{display:block;width:auto!important;border:0;padding:2px 0}.skills tr{display:block;border-top:1px solid var(--line);padding:10px 0}}
 @media(prefers-reduced-motion:reduce){.rib .bk i{transition:none}}
@@ -119,7 +120,7 @@ footer{text-align:center;color:var(--soft);font:13px/1.6 Montserrat,sans-serif;p
 <header>
   <a class="brand" href="#home" aria-label="Bible Lit 2027 home"><img src="img/biblelit.png" alt="Bible Lit"><span class="sep"></span><img class="crest" src="img/crest.png" alt="Victory University"></a>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
-  <nav class="nav" id="mainNav"><a href="#home">Home</a><a href="#orientation">Start here</a><a href="#review">Year in review</a><a href="https://storage1.snappages.site/CSRHF8/assets/files/Bible-Lit-2027-Participant-Guide.pdf" target="_blank" rel="noopener">Guide (PDF)</a><a href="https://storage1.snappages.site/CSRHF8/assets/files/Bible-Lit-Kids-Big-Story-Guide.pdf" target="_blank" rel="noopener">Kids Guide</a><a href="guides/Bible-Lit-2027-Appointed-Companion-Guide.pdf" target="_blank" rel="noopener">Appointed Guide</a><a href="https://www.victorypointma.com/give" target="_blank" rel="noopener">Give</a><a href="#backup">Back up &amp; move</a></nav>
+  <nav class="nav" id="mainNav"><a href="#home">Home</a><a href="#orientation">Start here</a><a href="#review">Year in review</a><a href="#resources">Course Resources</a><a href="https://www.victorypointma.com/give" target="_blank" rel="noopener">Give</a><a href="#backup">Back up &amp; move</a></nav>
 </header>
 <main id="app"></main>
 <footer><img src="img/crest.png" alt="">Victory University · Victory Point · Springfield, MA<br>Read it. Understand it. Live it.
@@ -302,13 +303,12 @@ function home(){const r=readSet().size,c=curWeek(),st=started();
   ${ribbon()}
   <div class="stats"><div><div class="big">${Math.round(r/TOTAL*100)}%</div><div class="meta">of the Bible read · ${r} of ${TOTAL} chapters</div></div>
   <div class="meta">${st?`This week: <b>Week ${c+1}, ${esc(WEEKS[c].title)}</b><br>${esc(WEEKS[c].read)}`:`Week 1 begins ${fmt(START)}`}</div></div>
-  <div class="row">${st?`<a class="btn" href="#week-${c+1}">Go to Week ${c+1}</a>`:`<a class="btn" href="#orientation">Start here</a>`}<a class="btn o" href="${esc(GUIDE)}" target="_blank" rel="noopener">Participant Guide (PDF)</a><a class="btn o" href="${esc(KIDS)}" target="_blank" rel="noopener">Kids Big Story Guide (PDF)</a><a class="btn o" href="${esc(APPOINTED)}" target="_blank" rel="noopener">Appointed Companion Guide (PDF)</a>${after?`<a class="btn g" href="#review">Year in review</a>`:''}${PREVIEW?'<button class="btn o" id="xp">Exit leader preview</button>':''}</div>
+  <div class="row">${st?`<a class="btn" href="#week-${c+1}">Go to Week ${c+1}</a>`:`<a class="btn" href="#orientation">Start here</a>`}<a class="btn o" href="#resources">Course Resources</a>${after?`<a class="btn g" href="#review">Year in review</a>`:''}${PREVIEW?'<button class="btn o" id="xp">Exit leader preview</button>':''}</div>
   <div class="card"><h3>Support Bible Lit</h3><p>We believe access to biblical education should never be limited by financial circumstances. Bible Lit is open to all, and your generous contributions help sustain the teaching ministry of Victory U.</p><a class="btn g" href="${esc(GIVE)}" target="_blank" rel="noopener">GIVE</a></div>
   ${(r>0&&(!S.bk||Date.now()-S.bk>14*DAY))?`<div class="card"><h3>Protect your progress</h3><p class="meta">${S.bk?"It's been a while since your last backup.":"You haven't saved a backup yet."} Copy your backup code so nothing gets lost.</p><a class="btn o" href="#backup">Back up now</a></div>`:''}
   ${st&&examButtons(c+1)?`<div class="card" style="border:2px solid var(--goldb)"><p class="kick">DUE THIS WEEK</p><h3>${c+1===PAPER_WEEK?"Quarter 4 Exam, Final Exam and Final Reflection Paper":"Quarter "+((c+1)/13)+" Exam"}</h3><div class="row">${examButtons(c+1)}</div></div>`:""}
   ${catchUp()}
   ${installCard()}
-  ${examsList()}
   <h2>The 52 weeks</h2>
   <ul class="weeks"><li><a href="#orientation"><span class="kick">START HERE · OPEN NOW</span><span class="t">Welcome to Bible Lit</span><span class="rd">Your weekly rhythm and how to read with understanding</span></a></li>
   ${WEEKS.map((W,w)=>{const o=isOpen(w),k=weekDone(w),n=rdays(w).length;return `<li><a href="#week-${w+1}" class="${o?'':'lk'} ${st&&w===c?'cur':''}">
@@ -410,6 +410,17 @@ function review(){if(!PREVIEW&&today()<WEEKS[51].open){app.innerHTML=`<div class
  <div class="card">${REVIEW.map(([k,l])=>field("v-"+k,l,S.rev[k])).join("")}${field("v-date","Completion date",S.rev.date)}<div class="saved" id="vs"></div></div>`;
  bindSave("textarea",t=>{S.rev[t.id.slice(2)]=t.value},document.getElementById("vs"))}
 
+function resources(){
+ const g=(t,d,u)=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${t}</b><span>${d}</span><i>Open PDF →</i></a></li>`;
+ app.innerHTML=`<p class="kick">BIBLE LIT 2027</p><h1>Course Resources</h1>
+ <p>Everything you need for the year in one place: the guides to read alongside the episodes, and the exams and final paper.</p>
+ <div class="card"><h3>Guides</h3><p class="meta">Each opens as a PDF you can read, download or print.</p><ul class="exams gd">
+ ${g("Participant Guide","The full 52-week reading plan and weekly guide",GUIDE)}
+ ${g("Kids Big Story Guide","Big Story adventures for kids and families",KIDS)}
+ ${g("Appointed Companion Guide","For youth and young adults, same weekly readings",APPOINTED)}
+ </ul></div>
+ ${examsList()}
+ <div class="row"><a class="btn o" href="#home">Back to home</a></div>`}
 function backup(){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
  const last=S.bk?new Date(S.bk):null;
  app.innerHTML=`<p class="kick">YOUR PROGRESS</p><h1>Back up &amp; move</h1>
@@ -429,7 +440,7 @@ function route(){const h=location.hash.slice(1)||"home";
  if(h==="preview"){PREVIEW=true;try{localStorage.setItem("biblelit27-preview","1")}catch(e){}location.hash="home";return}
  const m=h.match(/^week-(\d+)$/);
  const xm=h.match(/^exam-(q[1-4]|final)$/);
- if(h==="paper")paper();else if(xm)exam(xm[1]);else if(m)week(+m[1]);else if(h==="orientation")orientation();else if(h==="review")review();else if(h==="backup")backup();else home();
+ if(h==="paper")paper();else if(xm)exam(xm[1]);else if(m)week(+m[1]);else if(h==="orientation")orientation();else if(h==="review")review();else if(h==="backup")backup();else if(h==="resources")resources();else home();
  window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 {const mb=document.getElementById("menuBtn"),nv=document.getElementById("mainNav");

@@ -464,7 +464,20 @@ async function drawCert(cv,name,date,id){
  x.strokeStyle=GOLD;x.lineWidth=6;x.strokeRect(95,95,W-190,H-190);x.lineWidth=2;x.strokeRect(115,115,W-230,H-230);
  [[95,95],[W-95,95],[95,H-95],[W-95,H-95]].forEach(([a,b])=>{x.fillStyle=GOLD;x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillRect(-16,-16,32,32);x.restore()});
  x.textAlign="center";x.textBaseline="alphabetic";
- if(logo){const h=200,w=logo.width/logo.height*h;x.save();x.fillStyle=NAVY;x.beginPath();x.roundRect(W/2-w/2-40,170,w+80,h+40,24);x.fill();x.restore();x.drawImage(logo,W/2-w/2,190,w,h)}
+ {const cx=W/2,cy=278,R=148;x.save();
+  x.fillStyle=GOLD;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+  x.fillStyle=NAVY;x.beginPath();x.arc(cx,cy,R-7,0,7);x.fill();
+  x.strokeStyle=GOLDL;x.lineWidth=2;x.beginPath();x.arc(cx,cy,R-16,0,7);x.stroke();
+  x.beginPath();x.arc(cx,cy,R-58,0,7);x.stroke();
+  x.fillStyle=GOLDL;x.font='700 23px Montserrat, sans-serif';x.textBaseline="middle";
+  const ring=(txt,start,dir)=>{const r=R-37;let ang=start;const sp=1.5/r;
+   const tw=[...txt].reduce((t,c)=>t+x.measureText(c).width/r+sp,0);ang=start-dir*tw/2;
+   for(const c of txt){const cw=x.measureText(c).width/r;ang+=dir*(cw/2);x.save();x.translate(cx+r*Math.cos(ang),cy+r*Math.sin(ang));x.rotate(ang+dir*Math.PI/2);x.fillText(c,0,0);x.restore();ang+=dir*(cw/2+sp)}};
+  ring("BIBLE LIT · 2027",-Math.PI/2,1);ring("VICTORY UNIVERSITY",Math.PI/2,-1);
+  [Math.PI,0].forEach(t=>{x.save();x.translate(cx+(R-37)*Math.cos(t),cy+(R-37)*Math.sin(t));x.font='22px serif';x.fillText("★",0,0);x.restore()});
+  x.textBaseline="alphabetic";
+  if(logo){const w=136,h=w*logo.height/logo.width;x.drawImage(logo,cx-w/2,cy-h/2+2,w,h)}
+  x.restore()}
  x.fillStyle=NAVY;x.font='132px Anton, Impact, sans-serif';x.fillText("CERTIFICATE OF COMPLETION",W/2,560);
  x.fillStyle=GOLD;x.fillRect(W/2-260,600,520,5);
  x.fillStyle=INK;x.font='italic 58px "EB Garamond", Georgia, serif';x.fillText("This certifies that",W/2,710);

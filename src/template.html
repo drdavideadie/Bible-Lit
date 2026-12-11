@@ -462,14 +462,16 @@ const ordinal=n=>{const w=numWords(n),parts=w.split("-"),last=parts.pop();return
 const yearWords=y=>"two thousand"+(y%100?" "+numWords(y%100):"");
 async function drawCert(cv,name,date,id){
  try{await Promise.race([Promise.all(['120px "UnifrakturMaguntia"','700 60px "EB Garamond"','600 40px Montserrat'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3000))])}catch(e){}
- const [sig,logo]=await Promise.all([loadImg("img/signature.png"),loadImg("img/biblelit.png")]);
- const x=cv.getContext("2d"),W=cv.width,H=cv.height,INK="#141414";
+ const [sig,crest]=await Promise.all([loadImg("img/signature.png"),loadImg("img/crest.png")]);
+ const x=cv.getContext("2d"),W=cv.width,H=cv.height,INK="#0b1630",NAVY="#0b1630",GOLD="#b8862b";
  const BL='"UnifrakturMaguntia", "EB Garamond", Georgia, serif';
  x.textAlign="center";x.textBaseline="alphabetic";
  x.fillStyle="#fdfcf7";x.fillRect(0,0,W,H);
- x.strokeStyle="#c9c3b4";x.lineWidth=2;x.strokeRect(60,60,W-120,H-120);
+ x.fillStyle=NAVY;x.fillRect(0,0,W,60);x.fillRect(0,H-60,W,60);x.fillRect(0,0,60,H);x.fillRect(W-60,0,60,H);
+ x.strokeStyle=GOLD;x.lineWidth=6;x.strokeRect(95,95,W-190,H-190);x.lineWidth=2;x.strokeRect(115,115,W-230,H-230);
+ [[95,95],[W-95,95],[95,H-95],[W-95,H-95]].forEach(([a,b])=>{x.fillStyle=GOLD;x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillRect(-16,-16,32,32);x.restore()});
  const T=(t,y,px,o={})=>{x.fillStyle=o.c||INK;x.font=`${o.f||""} ${px}px ${o.ff||BL}`.trim();let s=px;while(x.measureText(t).width>(o.max||W-300)&&s>20){s-=2;x.font=`${o.f||""} ${s}px ${o.ff||BL}`.trim()}x.fillText(t,o.x||W/2,y)};
- T("Victory University",255,176);
+ T("Victory University",268,160);
  T("Springfield, Massachusetts",350,54);
  T("Know all persons by these presents, That",470,62);
  T(name,610,118,{max:W-500});
@@ -481,7 +483,7 @@ async function drawCert(cv,name,date,id){
  T("In Witness Whereof the signature of its Lead Pastor is hereto affixed",1085,40);
  T(date.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}),1160,60,{f:"700",ff:'"EB Garamond", Georgia, serif'});
  // gold foil seal, lower left
- {const cx=380,cy=1385,R=210,N=64;x.save();
+ {const cx=400,cy=1355,R=205,N=64;x.save();
   const g=x.createRadialGradient(cx-70,cy-80,20,cx,cy,R);g.addColorStop(0,"#fff1b8");g.addColorStop(.45,"#e2b84a");g.addColorStop(.8,"#b8862b");g.addColorStop(1,"#8a6214");
   x.fillStyle=g;x.beginPath();for(let i=0;i<=N*2;i++){const a=i*Math.PI/N,r=i%2?R-16:R;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath();x.fill();
   x.shadowColor="rgba(0,0,0,.25)";x.shadowBlur=8;x.shadowOffsetY=3;x.fill();x.shadowColor="transparent";
@@ -490,14 +492,14 @@ async function drawCert(cv,name,date,id){
   x.fillStyle="#7a5410";x.font='700 26px Montserrat, sans-serif';x.textBaseline="middle";
   const ring=(txt,start,dir)=>{const r=R-65,gp=2/r;const tw=[...txt].reduce((t,c)=>t+x.measureText(c).width/r+gp,0);let ang=start-dir*tw/2;
    for(const c of txt){const cw=x.measureText(c).width/r;ang+=dir*(cw/2);x.save();x.translate(cx+r*Math.cos(ang),cy+r*Math.sin(ang));x.rotate(ang+dir*Math.PI/2);x.fillText(c,0,0);x.restore();ang+=dir*(cw/2+gp)}};
-  ring("VICTORY UNIVERSITY",-Math.PI/2,1);ring("★  SPRINGFIELD, MA  ★",Math.PI/2,-1);
-  x.fillStyle="#6e4a0c";x.font='44px '+BL;x.fillText("Bible Lit",cx,cy-18);x.font='700 34px "EB Garamond", Georgia, serif';x.fillText("2027",cx,cy+30);
+  ring("BIBLE LIT  ·  2027",-Math.PI/2,1);ring("★  SPRINGFIELD, MA  ★",Math.PI/2,-1);
+  if(crest){x.save();x.beginPath();x.arc(cx,cy,R-94,0,7);x.fillStyle="rgba(11,22,48,.08)";x.fill();x.restore();const h=(R-96)*2*0.92,w=crest.width/crest.height*h;x.shadowColor="rgba(80,55,10,.35)";x.shadowBlur=6;x.shadowOffsetY=2;x.drawImage(crest,cx-w/2,cy-h/2,w,h);x.shadowColor="transparent"}
   x.textBaseline="alphabetic";x.restore()}
  // signature, lower right
  const by=1440,sx=W-640;x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.moveTo(sx-300,by);x.lineTo(sx+300,by);x.stroke();
  if(sig){let w=600,h=w*sig.height/sig.width;if(h>210){h=210;w=h*sig.width/sig.height}x.drawImage(sig,sx-w/2,by-h+8,w,h)}
  T("Dr. David Eadie, Sr.",by+50,40,{x:sx});T("Lead Pastor",by+92,32,{x:sx});
- x.fillStyle="#8a8578";x.font='500 22px Montserrat, sans-serif';x.textAlign="right";x.fillText("Certificate ID "+id,W-100,H-90);x.textAlign="center"}
+ x.fillStyle="#8a8578";x.font='500 22px Montserrat, sans-serif';x.textAlign="right";x.fillText("Certificate ID "+id,W-150,H-140);x.textAlign="center"}
 
 function resources(){
  const g=(t,d,u)=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${t}</b><span>${d}</span><i>Open PDF →</i></a></li>`;

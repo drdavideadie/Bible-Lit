@@ -308,7 +308,6 @@ function home(){const r=readSet().size,c=curWeek(),st=started();
   ${(r>0&&(!S.bk||Date.now()-S.bk>14*DAY))?`<div class="card"><h3>Protect your progress</h3><p class="meta">${S.bk?"It's been a while since your last backup.":"You haven't saved a backup yet."} Copy your backup code so nothing gets lost.</p><a class="btn o" href="#backup">Back up now</a></div>`:''}
   ${st&&examButtons(c+1)?`<div class="card" style="border:2px solid var(--goldb)"><p class="kick">DUE THIS WEEK</p><h3>${c+1===PAPER_WEEK?"Quarter 4 Exam, Final Exam and Final Reflection Paper":"Quarter "+((c+1)/13)+" Exam"}</h3><div class="row">${examButtons(c+1)}</div></div>`:""}
   ${catchUp()}
-  ${installCard()}
   <h2>The 52 weeks</h2>
   <ul class="weeks"><li><a href="#orientation"><span class="kick">START HERE · OPEN NOW</span><span class="t">Welcome to Bible Lit</span><span class="rd">Your weekly rhythm and how to read with understanding</span></a></li>
   ${WEEKS.map((W,w)=>{const o=isOpen(w),k=weekDone(w),n=rdays(w).length;return `<li><a href="#week-${w+1}" class="${o?'':'lk'} ${st&&w===c?'cur':''}">
@@ -420,7 +419,8 @@ function resources(){
  ${g("Appointed Companion Guide","For youth and young adults, same weekly readings",APPOINTED)}
  </ul></div>
  ${examsList()}
- <div class="row"><a class="btn o" href="#home">Back to home</a></div>`}
+ ${installCard()}
+ <div class="row"><a class="btn o" href="#home">Back to home</a></div>`;bindInstall()}
 function backup(){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
  const last=S.bk?new Date(S.bk):null;
  app.innerHTML=`<p class="kick">YOUR PROGRESS</p><h1>Back up &amp; move</h1>

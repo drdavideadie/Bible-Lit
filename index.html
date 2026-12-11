@@ -475,7 +475,7 @@ async function drawCert(cv,name,date,id){
  x.fillStyle=GOLD;x.font='700 34px Montserrat, sans-serif';x.fillText("READ IT.  UNDERSTAND IT.  LIVE IT.",W/2,1215);
  const by=1420;x.strokeStyle=INK;x.lineWidth=2;
  x.beginPath();x.moveTo(300,by);x.lineTo(860,by);x.moveTo(W-860,by);x.lineTo(W-300,by);x.stroke();
- if(sig){const h=150,w=Math.min(sig.width/sig.height*h,540);x.drawImage(sig,580-w/2,by-h-6,w,h)}
+ if(sig){let w=580,h=w*sig.height/sig.width;if(h>200){h=200;w=h*sig.width/sig.height}x.drawImage(sig,580-w/2,by-h+8,w,h)}
  else{x.fillStyle=NAVY;x.font='92px "Great Vibes", "Brush Script MT", cursive';x.fillText("David Eadie, Sr.",580,by-24)}
  x.fillStyle=INK;x.font='600 32px Montserrat, sans-serif';x.fillText("Dr. David Eadie, Sr.",580,by+52);
  x.font='500 26px Montserrat, sans-serif';x.fillStyle="#4c5872";x.fillText("Victory University · Victory Point",580,by+92);

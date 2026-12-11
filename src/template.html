@@ -461,49 +461,43 @@ const numWords=n=>n<20?NUMW[n]:TENS[Math.floor(n/10)]+(n%10?"-"+NUMW[n%10]:"");
 const ordinal=n=>{const w=numWords(n),parts=w.split("-"),last=parts.pop();return [...parts,ORD[last]||last+"th"].join("-")};
 const yearWords=y=>"two thousand"+(y%100?" "+numWords(y%100):"");
 async function drawCert(cv,name,date,id){
- try{await Promise.race([Promise.all(['130px Anton','120px "UnifrakturMaguntia"','italic 120px "EB Garamond"','600 40px Montserrat','100px "Great Vibes"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3000))])}catch(e){}
- const [crest,logo,sig]=await Promise.all([loadImg("img/crest.png"),loadImg("img/biblelit.png"),loadImg("img/signature.png")]);
- const x=cv.getContext("2d"),W=cv.width,H=cv.height,NAVY="#0b1630",GOLD="#b8862b",GOLDL="#e7b862",INK="#1b2233",SOFT="#4c5872";
+ try{await Promise.race([Promise.all(['120px "UnifrakturMaguntia"','700 60px "EB Garamond"','600 40px Montserrat'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+ const [sig,logo]=await Promise.all([loadImg("img/signature.png"),loadImg("img/biblelit.png")]);
+ const x=cv.getContext("2d"),W=cv.width,H=cv.height,INK="#141414";
+ const BL='"UnifrakturMaguntia", "EB Garamond", Georgia, serif';
  x.textAlign="center";x.textBaseline="alphabetic";
- x.fillStyle="#fbf7ee";x.fillRect(0,0,W,H);
- x.fillStyle=NAVY;x.fillRect(0,0,W,60);x.fillRect(0,H-60,W,60);x.fillRect(0,0,60,H);x.fillRect(W-60,0,60,H);
- x.strokeStyle=GOLD;x.lineWidth=6;x.strokeRect(95,95,W-190,H-190);x.lineWidth=2;x.strokeRect(115,115,W-230,H-230);
- [[95,95],[W-95,95],[95,H-95],[W-95,H-95]].forEach(([a,b])=>{x.fillStyle=GOLD;x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillRect(-16,-16,32,32);x.restore()});
- const sp=(t,px)=>{x.letterSpacing=px+"px"};
- // institution
- x.fillStyle=NAVY;x.font='150px "UnifrakturMaguntia", "EB Garamond", Georgia, serif';x.fillText("Victory University",W/2,300);
- x.fillStyle=GOLD;x.font='600 26px Montserrat, sans-serif';sp(x,6);x.fillText("A MINISTRY OF VICTORY POINT  ·  SPRINGFIELD, MASSACHUSETTS",W/2,365);sp(x,0);
- x.fillStyle=GOLD;x.fillRect(W/2-180,398,360,3);
- x.fillStyle=INK;x.font='italic 52px "EB Garamond", Georgia, serif';x.fillText("Be it known that",W/2,480);
- let fs=140;x.font=`600 ${fs}px "EB Garamond", Georgia, serif`;while(x.measureText(name).width>W-560&&fs>70){fs-=6;x.font=`600 ${fs}px "EB Garamond", Georgia, serif`}
- x.fillStyle=NAVY;x.fillText(name,W/2,620);x.fillStyle=GOLD;x.fillRect(W/2-620,648,1240,3);
- x.fillStyle=INK;x.font='44px "EB Garamond", Georgia, serif';
- ["having faithfully completed the prescribed course of study, reading the whole of Holy Scripture","from Genesis to Revelation, and having satisfied all requirements of examination","and written reflection, is hereby awarded this"].forEach((t,i)=>x.fillText(t,W/2,725+i*58));
- x.fillStyle=NAVY;x.font='128px "Great Vibes", "EB Garamond", cursive';x.fillText("Certificate of Completion",W/2,990);
- x.fillStyle=GOLD;x.font='700 38px Montserrat, sans-serif';sp(x,10);x.fillText("IN BIBLE LIT 2027",W/2,1085);sp(x,0);
- x.fillStyle=INK;x.font='italic 40px "EB Garamond", Georgia, serif';
- const mon=date.toLocaleDateString("en-US",{month:"long"});
- x.fillText(`Given at Springfield, Massachusetts, this ${ordinal(date.getDate())} day of ${mon},`,W/2,1158);
- x.fillText(`in the year of our Lord ${yearWords(date.getFullYear())}.`,W/2,1206);
- // bottom row: Bible Lit seal (left) · crest (center) · signature (right)
- const by=1462;
- {const cx=560,cy=1378,R=140;x.save();
-  x.fillStyle=GOLD;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
-  x.fillStyle=NAVY;x.beginPath();x.arc(cx,cy,R-7,0,7);x.fill();
-  x.strokeStyle=GOLDL;x.lineWidth=2;x.beginPath();x.arc(cx,cy,R-15,0,7);x.stroke();x.beginPath();x.arc(cx,cy,R-55,0,7);x.stroke();
-  x.fillStyle=GOLDL;x.font='700 22px Montserrat, sans-serif';x.textBaseline="middle";
-  const ring=(txt,start,dir)=>{const r=R-35,g=1.5/r;const tw=[...txt].reduce((t,c)=>t+x.measureText(c).width/r+g,0);let ang=start-dir*tw/2;
-   for(const c of txt){const cw=x.measureText(c).width/r;ang+=dir*(cw/2);x.save();x.translate(cx+r*Math.cos(ang),cy+r*Math.sin(ang));x.rotate(ang+dir*Math.PI/2);x.fillText(c,0,0);x.restore();ang+=dir*(cw/2+g)}};
-  ring("BIBLE LIT · 2027",-Math.PI/2,1);x.font='700 19px Montserrat, sans-serif';ring("READ · UNDERSTAND · LIVE",Math.PI/2,-1);
-  x.textBaseline="alphabetic";if(logo){const w=128,h=w*logo.height/logo.width;x.drawImage(logo,cx-w/2,cy-h/2+2,w,h)}x.restore()}
- if(crest){const h=290,w=crest.width/crest.height*h;x.drawImage(crest,W/2-w/2,1232,w,h)}
- x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.moveTo(W-880,by);x.lineTo(W-320,by);x.stroke();
- const sx=W-600;
- if(sig){let w=580,h=w*sig.height/sig.width;if(h>200){h=200;w=h*sig.width/sig.height}x.drawImage(sig,sx-w/2,by-h+8,w,h)}
- else{x.fillStyle=NAVY;x.font='92px "Great Vibes", cursive';x.fillText("David Eadie, Sr.",sx,by-24)}
- x.fillStyle=INK;x.font='600 32px Montserrat, sans-serif';x.fillText("Dr. David Eadie, Sr.",sx,by+50);
- x.font='500 25px Montserrat, sans-serif';x.fillStyle=SOFT;x.fillText("Lead Pastor, Victory Point",sx,by+88);
- x.fillStyle="#6b7489";x.font='500 24px Montserrat, sans-serif';x.fillText("Certificate ID "+id,W/2,H-140)}
+ x.fillStyle="#fdfcf7";x.fillRect(0,0,W,H);
+ x.strokeStyle="#c9c3b4";x.lineWidth=2;x.strokeRect(60,60,W-120,H-120);
+ const T=(t,y,px,o={})=>{x.fillStyle=o.c||INK;x.font=`${o.f||""} ${px}px ${o.ff||BL}`.trim();let s=px;while(x.measureText(t).width>(o.max||W-300)&&s>20){s-=2;x.font=`${o.f||""} ${s}px ${o.ff||BL}`.trim()}x.fillText(t,o.x||W/2,y)};
+ T("Victory University",255,176);
+ T("Springfield, Massachusetts",350,54);
+ T("Know all persons by these presents, That",470,62);
+ T(name,610,118,{max:W-500});
+ T("having faithfully completed the prescribed course of study, reading the whole of Holy Scripture",700,46);
+ T("from Genesis to Revelation, and having satisfied all requirements of examination and written reflection,",758,46);
+ T("is hereby awarded the",816,46);
+ T("Certificate of Completion",930,96);
+ T("in Bible Lit 2027",992,48);
+ T("In Witness Whereof the signature of its Lead Pastor is hereto affixed",1085,40);
+ T(date.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}),1160,60,{f:"700",ff:'"EB Garamond", Georgia, serif'});
+ // gold foil seal, lower left
+ {const cx=380,cy=1385,R=210,N=64;x.save();
+  const g=x.createRadialGradient(cx-70,cy-80,20,cx,cy,R);g.addColorStop(0,"#fff1b8");g.addColorStop(.45,"#e2b84a");g.addColorStop(.8,"#b8862b");g.addColorStop(1,"#8a6214");
+  x.fillStyle=g;x.beginPath();for(let i=0;i<=N*2;i++){const a=i*Math.PI/N,r=i%2?R-16:R;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath();x.fill();
+  x.shadowColor="rgba(0,0,0,.25)";x.shadowBlur=8;x.shadowOffsetY=3;x.fill();x.shadowColor="transparent";
+  x.strokeStyle="rgba(120,84,14,.7)";x.lineWidth=3;[R-34,R-40,R-92].forEach(r=>{x.beginPath();x.arc(cx,cy,r,0,7);x.stroke()});
+  x.lineWidth=1.2;for(let i=0;i<72;i++){const a=i*Math.PI/36;x.beginPath();x.moveTo(cx+(R-88)*Math.cos(a),cy+(R-88)*Math.sin(a));x.lineTo(cx+(R-80)*Math.cos(a),cy+(R-80)*Math.sin(a));x.stroke()}
+  x.fillStyle="#7a5410";x.font='700 26px Montserrat, sans-serif';x.textBaseline="middle";
+  const ring=(txt,start,dir)=>{const r=R-65,gp=2/r;const tw=[...txt].reduce((t,c)=>t+x.measureText(c).width/r+gp,0);let ang=start-dir*tw/2;
+   for(const c of txt){const cw=x.measureText(c).width/r;ang+=dir*(cw/2);x.save();x.translate(cx+r*Math.cos(ang),cy+r*Math.sin(ang));x.rotate(ang+dir*Math.PI/2);x.fillText(c,0,0);x.restore();ang+=dir*(cw/2+gp)}};
+  ring("VICTORY UNIVERSITY",-Math.PI/2,1);ring("★  SPRINGFIELD, MA  ★",Math.PI/2,-1);
+  x.fillStyle="#6e4a0c";x.font='44px '+BL;x.fillText("Bible Lit",cx,cy-18);x.font='700 34px "EB Garamond", Georgia, serif';x.fillText("2027",cx,cy+30);
+  x.textBaseline="alphabetic";x.restore()}
+ // signature, lower right
+ const by=1440,sx=W-640;x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.moveTo(sx-300,by);x.lineTo(sx+300,by);x.stroke();
+ if(sig){let w=600,h=w*sig.height/sig.width;if(h>210){h=210;w=h*sig.width/sig.height}x.drawImage(sig,sx-w/2,by-h+8,w,h)}
+ T("Dr. David Eadie, Sr.",by+50,40,{x:sx});T("Lead Pastor",by+92,32,{x:sx});
+ x.fillStyle="#8a8578";x.font='500 22px Montserrat, sans-serif';x.textAlign="right";x.fillText("Certificate ID "+id,W-100,H-90);x.textAlign="center"}
 
 function resources(){
  const g=(t,d,u)=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${t}</b><span>${d}</span><i>Open PDF →</i></a></li>`;

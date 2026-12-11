@@ -110,6 +110,7 @@ input.name{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px 
 .exams{list-style:none;padding:0;margin:0}.exams li{border-top:1px solid var(--line)}.exams li:first-child{border:0}
 .exams a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;color:var(--ink);text-decoration:none;align-items:center;min-height:48px}
 .exams b{font:400 19px Anton,Impact,sans-serif;letter-spacing:.01em}.exams span{font:600 13px Montserrat,sans-serif;color:var(--gold);white-space:nowrap}
+.certreq{list-style:none;padding:0;margin:8px 0 14px}.certreq li{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);align-items:flex-start}.certreq li:first-child{border:0}.certreq b{color:var(--soft);font-size:18px;width:20px}.certreq li.ok b{color:var(--gold)}.certreq span{font:600 15px Montserrat,sans-serif}.certreq small{display:block;font-weight:500;color:var(--soft);font-size:13px}.certwrap{margin:14px 0;border-radius:10px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18)}.certwrap canvas{display:block;width:100%;height:auto}
 .books{margin:0;padding-left:22px}.books li{padding:8px 0;border-top:1px solid var(--line)}.books li:first-child{border:0}.books li::marker{color:var(--gold);font-weight:700}.books cite{font:600 17px "EB Garamond",Georgia,serif;font-style:italic;color:var(--ink)}.books a{text-decoration:none}.books span a{color:var(--gold);font-weight:700;text-decoration:underline}.books span{display:block;font:500 13px Montserrat,sans-serif;color:var(--gold);margin-top:2px}
 .exams.gd a{flex-direction:column;align-items:flex-start;gap:2px}.exams.gd span{white-space:normal;color:var(--muted,#5b6475);font-weight:500}.exams.gd i{font:600 13px Montserrat,sans-serif;color:var(--gold);font-style:normal}
 footer{text-align:center;color:var(--soft);font:13px/1.6 Montserrat,sans-serif;padding:24px 16px 40px;border-top:1px solid var(--line)}footer .copy{margin:12px auto 0;max-width:560px;font-weight:600}footer .small{font-weight:400;font-size:11px;line-height:1.5;margin-top:6px;opacity:.85}footer img{height:72px;width:auto;display:block;margin:0 auto 8px}
@@ -308,6 +309,7 @@ function home(){const r=readSet().size,c=curWeek(),st=started();
   <div class="card"><h3>Support Bible Lit</h3><p>We believe access to biblical education should never be limited by financial circumstances. Bible Lit is open to all, and your generous contributions help sustain the teaching ministry of Victory U.</p><a class="btn g" href="${esc(GIVE)}" target="_blank" rel="noopener">GIVE</a></div>
   ${(r>0&&(!S.bk||Date.now()-S.bk>14*DAY))?`<div class="card"><h3>Protect your progress</h3><p class="meta">${S.bk?"It's been a while since your last backup.":"You haven't saved a backup yet."} Copy your backup code so nothing gets lost.</p><a class="btn o" href="#backup">Back up now</a></div>`:''}
   ${st&&examButtons(c+1)?`<div class="card" style="border:2px solid var(--goldb)"><p class="kick">DUE THIS WEEK</p><h3>${c+1===PAPER_WEEK?"Quarter 4 Exam, Final Exam and Final Reflection Paper":"Quarter "+((c+1)/13)+" Exam"}</h3><div class="row">${examButtons(c+1)}</div></div>`:""}
+  ${certReady()?`<div class="card" style="border:2px solid var(--goldb)"><p class="kick">CONGRATULATIONS</p><h3>Your Certificate of Completion is ready</h3><a class="btn g" href="#certificate">Get your certificate</a></div>`:""}
   ${catchUp()}
   <h2>The 52 weeks</h2>
   <ul class="weeks"><li><a href="#orientation"><span class="kick">START HERE · OPEN NOW</span><span class="t">Welcome to Bible Lit</span><span class="rd">Your weekly rhythm and how to read with understanding</span></a></li>
@@ -410,6 +412,78 @@ function review(){if(!PREVIEW&&today()<WEEKS[51].open){app.innerHTML=`<div class
  <div class="card">${REVIEW.map(([k,l])=>field("v-"+k,l,S.rev[k])).join("")}${field("v-date","Completion date",S.rev.date)}<div class="saved" id="vs"></div></div>`;
  bindSave("textarea",t=>{S.rev[t.id.slice(2)]=t.value},document.getElementById("vs"))}
 
+// ---- Certificate of Completion ----
+const CERT_MIN=70;
+function certStatus(){const ex=S.ex||{},f=ex.final||{};
+ return [
+  ["Read all 1,189 chapters",readSet().size>=TOTAL,`${readSet().size} of ${TOTAL} read`],
+  ["Take all four quarterly exams",["q1","q2","q3","q4"].every(i=>ex[i]&&ex[i].best!=null),`${["q1","q2","q3","q4"].filter(i=>ex[i]&&ex[i].best!=null).length} of 4 taken`],
+  [`Score ${CERT_MIN}% or higher on the Final Exam`,f.best!=null&&f.best>=CERT_MIN,f.best!=null?`Best score ${f.best}%`:"Not taken yet"],
+  ["Submit the Final Reflection Paper",!!(S.paper&&S.paper.sent),S.paper&&S.paper.sent?"Submitted":"Not submitted yet"]]}
+const certReady=()=>certStatus().every(x=>x[1]);
+function certCard(){const ok=certReady();
+ return `<div class="card"${ok?' style="border:2px solid var(--goldb)"':''}><h3>Certificate of Completion</h3>
+ <p class="meta">${ok?"You did it. Your certificate is ready to download.":"Finish all four steps to earn your Bible Lit certificate."}</p>
+ <ul class="certreq">${certStatus().map(([t,d,n])=>`<li class="${d?"ok":""}"><b>${d?"✓":"○"}</b><span>${t}<small>${n}</small></span></li>`).join("")}</ul>
+ ${ok||PREVIEW?`<a class="btn g" href="#certificate">${ok?"Get your certificate":"Preview the certificate (leader)"}</a>`:""}</div>`}
+function certId(){const c=S.cert||{};if(c.id)return c.id;
+ const src=(S.reg?S.reg.email+S.reg.first+S.reg.last:"")+Date.now();let h=2166136261;for(const ch of src){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
+ return "BL27-"+h.toString(36).toUpperCase().padStart(7,"0").slice(-7)}
+function certificate(){const ok=certReady();
+ if(!ok&&!PREVIEW){app.innerHTML=`<p class="kick">BIBLE LIT 2027</p><h1>Certificate of Completion</h1>${certCard()}<div class="row"><a class="btn o" href="#resources">Back to Course Resources</a></div>`;return}
+ const reg=S.reg||{},c=S.cert||{};
+ const name=c.name||[reg.first,reg.last].filter(Boolean).join(" ")||"Participant Name";
+ app.innerHTML=`<p class="kick">BIBLE LIT 2027</p><h1>Certificate of Completion</h1>
+ ${ok?`<p>Congratulations! You read the whole Bible, took every exam and finished your reflection paper. Check how your name looks, then download your certificate.</p>`:`<p class="meta">Leader preview. This is how a participant's certificate will look.</p>`}
+ <div class="q"><label for="cn">Name on your certificate</label><input class="name" id="cn" maxlength="60" value="${esc(name)}"></div>
+ <div class="certwrap"><canvas id="cv" width="2200" height="1700" aria-label="Your Certificate of Completion"></canvas></div>
+ <div class="row"><button class="btn g" id="cpdf">Download PDF</button><button class="btn o" id="cpng">Download image</button></div>
+ <p class="meta" id="cmsg"></p>
+ <div class="row"><a class="btn o" href="#resources">Back to Course Resources</a></div>`;
+ const cv=document.getElementById("cv"),inp=document.getElementById("cn");
+ const cid=ok?certId():"BL27-PREVIEW";
+ const draw=()=>drawCert(cv,inp.value.trim()||name,ok?(c.date?new Date(c.date):new Date()):new Date(),cid);
+ draw();inp.oninput=()=>{clearTimeout(inp._t);inp._t=setTimeout(draw,150)};
+ const issue=()=>{if(!ok)return;const first=!S.cert;S.cert={...(S.cert||{}),id:cid,name:inp.value.trim()||name,date:(S.cert&&S.cert.date)||Date.now()};save();
+  if(first&&REPORT_URL)postReport({type:"certificate",name:S.cert.name,email:reg.email||"",id:S.cert.id,finalScore:(S.ex.final||{}).best,exam:"Certificate of Completion",percent:(S.ex.final||{}).best}).catch(()=>{})};
+ const fn="Bible-Lit-2027-Certificate-"+(inp.value.trim()||name).replace(/[^A-Za-z0-9]+/g,"-");
+ document.getElementById("cpng").onclick=async()=>{issue();await draw();const a=document.createElement("a");a.download=fn+".png";a.href=cv.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove()};
+ document.getElementById("cpdf").onclick=async()=>{issue();const m=document.getElementById("cmsg");m.textContent="Preparing your PDF…";
+  try{await draw();await loadJsPDF();const {jsPDF}=window.jspdf;const d=new jsPDF({orientation:"landscape",unit:"in",format:"letter"});
+   d.addImage(cv.toDataURL("image/jpeg",0.95),"JPEG",0,0,11,8.5);d.save(fn+".pdf");m.textContent=""}
+  catch(e){m.textContent="The PDF couldn't be made right now. Use Download image instead, or try again with a connection."}}}
+function loadJsPDF(){if(window.jspdf)return Promise.resolve();return new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+const imgCache={};function loadImg(src){if(imgCache[src])return imgCache[src];return imgCache[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function drawCert(cv,name,date,id){
+ try{if(!document.getElementById("gvfont")){const l=document.createElement("link");l.id="gvfont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap";document.head.appendChild(l)}
+  await Promise.race([Promise.all(['130px Anton','italic 120px "EB Garamond"','600 40px Montserrat','100px "Great Vibes"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ const [crest,logo,sig]=await Promise.all([loadImg("img/crest.png"),loadImg("img/biblelit.png"),loadImg("img/signature.png")]);
+ const x=cv.getContext("2d"),W=cv.width,H=cv.height,NAVY="#0b1630",GOLD="#b8862b",GOLDL="#e7b862",INK="#1b2233";
+ x.fillStyle="#fbf7ee";x.fillRect(0,0,W,H);
+ x.fillStyle=NAVY;x.fillRect(0,0,W,60);x.fillRect(0,H-60,W,60);x.fillRect(0,0,60,H);x.fillRect(W-60,0,60,H);
+ x.strokeStyle=GOLD;x.lineWidth=6;x.strokeRect(95,95,W-190,H-190);x.lineWidth=2;x.strokeRect(115,115,W-230,H-230);
+ [[95,95],[W-95,95],[95,H-95],[W-95,H-95]].forEach(([a,b])=>{x.fillStyle=GOLD;x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillRect(-16,-16,32,32);x.restore()});
+ x.textAlign="center";x.textBaseline="alphabetic";
+ if(logo){const h=200,w=logo.width/logo.height*h;x.save();x.fillStyle=NAVY;x.beginPath();x.roundRect(W/2-w/2-40,170,w+80,h+40,24);x.fill();x.restore();x.drawImage(logo,W/2-w/2,190,w,h)}
+ x.fillStyle=NAVY;x.font='132px Anton, Impact, sans-serif';x.fillText("CERTIFICATE OF COMPLETION",W/2,560);
+ x.fillStyle=GOLD;x.fillRect(W/2-260,600,520,5);
+ x.fillStyle=INK;x.font='italic 58px "EB Garamond", Georgia, serif';x.fillText("This certifies that",W/2,710);
+ let fs=150;x.font=`600 ${fs}px "EB Garamond", Georgia, serif`;while(x.measureText(name).width>W-520&&fs>70){fs-=6;x.font=`600 ${fs}px "EB Garamond", Georgia, serif`}
+ x.fillStyle=NAVY;x.fillText(name,W/2,880);x.fillStyle=GOLD;x.fillRect(W/2-620,910,1240,3);
+ x.fillStyle=INK;x.font='50px "EB Garamond", Georgia, serif';
+ ["has completed Bible Lit 2027, a 52-week journey through all 66 books of the Bible,","reading all 1,189 chapters, completing four quarterly exams and the final exam,","and submitting a final reflection paper."].forEach((t,i)=>x.fillText(t,W/2,1010+i*66));
+ x.fillStyle=GOLD;x.font='700 34px Montserrat, sans-serif';x.fillText("READ IT.  UNDERSTAND IT.  LIVE IT.",W/2,1215);
+ const by=1420;x.strokeStyle=INK;x.lineWidth=2;
+ x.beginPath();x.moveTo(300,by);x.lineTo(860,by);x.moveTo(W-860,by);x.lineTo(W-300,by);x.stroke();
+ if(sig){const h=150,w=Math.min(sig.width/sig.height*h,540);x.drawImage(sig,580-w/2,by-h-6,w,h)}
+ else{x.fillStyle=NAVY;x.font='92px "Great Vibes", "Brush Script MT", cursive';x.fillText("David Eadie, Sr.",580,by-24)}
+ x.fillStyle=INK;x.font='600 32px Montserrat, sans-serif';x.fillText("Dr. David Eadie, Sr.",580,by+52);
+ x.font='500 26px Montserrat, sans-serif';x.fillStyle="#4c5872";x.fillText("Victory University · Victory Point",580,by+92);
+ x.fillStyle=NAVY;x.font='54px "EB Garamond", Georgia, serif';x.fillText(date.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}),W-580,by-24);
+ x.fillStyle=INK;x.font='600 32px Montserrat, sans-serif';x.fillText("Date",W-580,by+52);
+ if(crest){const h=250,w=crest.width/crest.height*h;x.drawImage(crest,W/2-w/2,by-160,w,h)}
+ x.fillStyle="#6b7489";x.font='500 24px Montserrat, sans-serif';x.fillText("Certificate ID "+id+"  ·  Victory University · Springfield, MA",W/2,H-138)}
+
 function resources(){
  const g=(t,d,u)=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${t}</b><span>${d}</span><i>Open PDF →</i></a></li>`;
  app.innerHTML=`<p class="kick">BIBLE LIT 2027</p><h1>Course Resources</h1>
@@ -431,6 +505,7 @@ function resources(){
  <li><a href="https://www.logos.com" target="_blank" rel="noopener"><b>Logos Bible Software</b><span>Bible study software with Bible translations, original-language tools, commentaries and a digital library</span><i>Visit Logos →</i></a></li>
  </ul></div>
  ${examsList()}
+ ${certCard()}
  ${installCard()}
  <div class="row"><a class="btn o" href="#home">Back to home</a></div>`;bindInstall()}
 function backup(){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
@@ -452,7 +527,7 @@ function route(){const h=location.hash.slice(1)||"home";
  if(h==="preview"){PREVIEW=true;try{localStorage.setItem("biblelit27-preview","1")}catch(e){}location.hash="home";return}
  const m=h.match(/^week-(\d+)$/);
  const xm=h.match(/^exam-(q[1-4]|final)$/);
- if(h==="paper")paper();else if(xm)exam(xm[1]);else if(m)week(+m[1]);else if(h==="orientation")orientation();else if(h==="review")review();else if(h==="backup")backup();else if(h==="resources")resources();else home();
+ if(h==="paper")paper();else if(xm)exam(xm[1]);else if(m)week(+m[1]);else if(h==="orientation")orientation();else if(h==="review")review();else if(h==="backup")backup();else if(h==="resources")resources();else if(h==="certificate")certificate();else home();
  window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 {const mb=document.getElementById("menuBtn"),nv=document.getElementById("mainNav");
